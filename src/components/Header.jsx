@@ -127,7 +127,7 @@ export default function Header() {
             >
               <i className="fas fa-search"></i>
             </button>
-            <Link to="/account" className="hidden sm:inline-block text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
+            <Link to="/account" className="inline-block sm:inline-block text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
               <i className="far fa-user"></i>
             </Link>
             <Link to="/wishlist" className="relative text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
