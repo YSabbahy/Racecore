@@ -1,0 +1,86 @@
+import { useState } from "react";
+import PageBanner from "../components/PageBanner";
+import { useStore } from "../context/StoreContext";
+import useSEO from "../hooks/useSEO";
+
+export default function Contact() {
+  const { showToast } = useStore();
+  useSEO({
+    title: "Contact Us",
+    description: "Questions about fitment, orders, or dealer access — get in touch with RaceCore.",
+  });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const next = {};
+    if (!form.name.trim()) next.name = "Required";
+    if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
+    if (!form.message.trim()) next.message = "Tell us something";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSent(true);
+    showToast("Message sent to the RaceCore pit crew");
+    setForm({ name: "", email: "", message: "" });
+  };
+
+  return (
+    <>
+      <PageBanner
+        eyebrow="Get in touch"
+        title="Contact RaceCore"
+        subtitle="Questions about fitment, orders, or dealer access — the pit crew is standing by."
+      />
+      <div className="max-w-[700px] mx-auto px-5 py-14">
+        {sent && (
+          <div className="mb-6 bg-panel border border-red text-white text-sm p-4 rounded">
+            <i className="fas fa-check-circle text-red mr-2"></i>
+            Thanks — we'll get back to you within 24 hours.
+          </div>
+        )}
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div>
+            <label htmlFor="contact-name" className="block text-text-muted text-xs uppercase mb-2">Name</label>
+            <input id="contact-name" name="name" value={form.name} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            {errors.name && <p className="text-red text-xs mt-1">{errors.name}</p>}
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="block text-text-muted text-xs uppercase mb-2">Email</label>
+            <input id="contact-email" name="email" value={form.email} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            {errors.email && <p className="text-red text-xs mt-1">{errors.email}</p>}
+          </div>
+          <div>
+            <label htmlFor="contact-message" className="block text-text-muted text-xs uppercase mb-2">Message</label>
+            <textarea id="contact-message" name="message" value={form.message} onChange={handleChange} rows={5} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red resize-none" />
+            {errors.message && <p className="text-red text-xs mt-1">{errors.message}</p>}
+          </div>
+          <button
+            type="submit"
+            className="py-3 px-8 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
+          >
+            Send Message
+          </button>
+        </form>
+
+        <div className="mt-14 grid sm:grid-cols-3 gap-6 text-center border-t border-line pt-10">
+          <div>
+            <i className="fas fa-phone-alt text-red text-xl mb-3"></i>
+            <p className="text-text-muted text-sm">+123 456 789</p>
+          </div>
+          <div>
+            <i className="fas fa-envelope text-red text-xl mb-3"></i>
+            <p className="text-text-muted text-sm">support@racecore.example</p>
+          </div>
+          <div>
+            <i className="fas fa-map-marker-alt text-red text-xl mb-3"></i>
+            <p className="text-text-muted text-sm">Track Row 12, Pit Lane City</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

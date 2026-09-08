@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RACECORE</title>
+    <!--
+      GitHub Pages serves static files with no server-side rewrites, so a
+      direct visit or refresh on any inner route (e.g. /Racecore/shop)
+      hits GitHub's own 404 page instead of this SPA's router, because no
+      literal file exists at that path. This is the standard workaround
+      (spa-github-pages): GitHub Pages DOES serve this 404.html for any
+      unknown path under the repo, so it encodes the intended path into a
+      query string and redirects to index.html, which restores it via
+      main.jsx below and lets React Router take over from there.
+    -->
+    <script>
+      var path = location.pathname + location.search + location.hash;
+      location.replace('/Racecore/?redirect=' + encodeURIComponent(path));
+    </script>
+  </head>
+  <body></body>
+</html>
