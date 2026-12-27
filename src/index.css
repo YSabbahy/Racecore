@@ -143,7 +143,7 @@ body {
 .hero-anim {
   opacity: 0;
   transform: translateY(30px);
-  animation: heroIn 0.8s ease forwards;
+  animation: heroIn 0.4s ease forwards;
 }
 @keyframes heroIn {
   to {
@@ -387,4 +387,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #cc1520; outline-offs
   .hero p { margin-top: 12px; font-size: 14px; }
   .hero a { margin-top: 16px; padding-block: 11px; }
   .hero img { width: 90%; align-self: center; }
+}
+
+/* Wide screens: the bike is clear of the text, so the shade is not needed
+   (on a flat black background it only adds faint vertical bands). */
+@media (min-aspect-ratio: 8/5) {
+  .hero .hero-shade { display: none; }
 }

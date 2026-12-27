@@ -16,6 +16,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@400;700;800;900&display=swap"
     />
+    <!-- Fetch the hero photo before React runs. -->
+    <link rel="preload" as="image" fetchpriority="high" href="/src/assets/images/hero-wide.webp" media="(orientation: landscape)" />
+    <link rel="preload" as="image" fetchpriority="high" href="/src/assets/images/hero-portrait.webp" media="(orientation: portrait)" />
     <title>RACECORE</title>
 
     <!-- Open Graph / Twitter defaults. These are the tags a link-preview bot

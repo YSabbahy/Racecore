@@ -44,10 +44,10 @@ export default function Hero() {
         />
       </picture>
       <div
-        className="absolute inset-0 z-[2] hidden landscape:block pointer-events-none"
+        className="hero-shade absolute inset-0 z-[2] hidden landscape:block pointer-events-none"
         style={{
           background:
-            'linear-gradient(90deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.65) 28%, transparent 55%)',
+            'linear-gradient(90deg, rgba(7,7,7,0.9) 0%, rgba(7,7,7,0.65) 28%, transparent 55%)',
         }}
       ></div>
 
@@ -61,13 +61,13 @@ export default function Hero() {
           </h4>
           <h1
             className="hero-anim text-[42px] sm:text-[56px] lg:text-[70px] font-black text-text leading-[1] uppercase tracking-[-1px]"
-            style={{ animationDelay: '0.1s' }}
+            style={{ animationDelay: '0.05s' }}
           >
             DOMINATE THE <span className="text-red">ASPHALT</span>
           </h1>
           <p
             className="mt-5 text-base hero-anim text-text-muted sm:text-lg"
-            style={{ animationDelay: '0.2s' }}
+            style={{ animationDelay: '0.1s' }}
           >
             Experience the ultimate racing performance.
           </p>
@@ -75,7 +75,7 @@ export default function Hero() {
             to="/shop"
             className="hero-anim btn-shine inline-block mt-6 py-3.5 px-8 text-sm font-bold text-white uppercase tracking-wide no-underline transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(204,21,32,0.5),0_4px_12px_rgba(204,21,32,0.25)]"
             style={{
-              animationDelay: '0.3s',
+              animationDelay: '0.15s',
               background: 'linear-gradient(135deg, #cc1520, #8f0e18)',
             }}
           >

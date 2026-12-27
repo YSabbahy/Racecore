@@ -7,9 +7,15 @@ export default function Categories() {
       {categories.map((cat) => (
         <div
           key={cat.id}
-          className="category-card relative flex-none sm:flex-1 h-[460px] sm:h-[420px] lg:h-[550px] bg-cover bg-center rounded flex items-end p-6 lg:p-10 overflow-hidden border border-line transition-all duration-400 hover:-translate-y-1 hover:border-red"
-          style={{ backgroundImage: `url(${cat.image})` }}
+          className="category-card relative flex-none sm:flex-1 h-[460px] sm:h-[420px] lg:h-[550px] rounded flex items-end p-6 lg:p-10 overflow-hidden border border-line transition-all duration-400 hover:-translate-y-1 hover:border-red"
         >
+          <img
+            src={cat.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
           <div className="category-content relative z-[2] w-full text-center">
             <h2 className="text-xl lg:text-2xl font-extrabold text-text uppercase mb-4 tracking-wide">
               {cat.title}
