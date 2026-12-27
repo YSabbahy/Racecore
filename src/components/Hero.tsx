@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import heroBg from '../assets/images/hero-desktop.webp';
+import heroBg from '../assets/images/hero-portrait.webp';
+import heroWide from '../assets/images/hero-wide.webp';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -24,19 +25,24 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full flex flex-col landscape:flex-row landscape:items-center bg-bg overflow-hidden hero h-[var(--hero-h)]"
+      className="relative w-full flex flex-col portrait:justify-center portrait:gap-8 landscape:flex-row landscape:items-center bg-[#070707] overflow-hidden hero h-[var(--hero-h)]"
       style={{ '--hero-h': `calc(100svh - ${offsetTop}px)` } as CSSProperties}
     >
       {/* object-contain: the whole bike is always visible, never cropped.
           Portrait: the image sits under the text. Landscape: on the right. */}
-      <img
-        src={heroBg}
-        alt=""
-        fetchPriority="high"
-        loading="eager"
-        decoding="async"
-        className="order-2 flex-1 min-h-0 w-full object-contain object-center landscape:absolute landscape:inset-y-0 landscape:right-0 landscape:h-full landscape:w-auto landscape:max-w-full landscape:aspect-[1200/813] landscape:[mask-image:linear-gradient(to_right,transparent,black_8%)]"
-      />
+      {/* Landscape uses a copy of the photo with the backdrop and floor
+          extended to the left, so it has no visible edge behind the text. */}
+      <picture className="contents">
+        <source media="(orientation: landscape)" srcSet={heroWide} />
+        <img
+          src={heroBg}
+          alt=""
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="order-2 min-h-0 w-full shrink object-contain landscape:absolute landscape:right-0 landscape:bottom-0 landscape:h-[min(100%,73.9vw)] landscape:w-auto landscape:max-w-none"
+        />
+      </picture>
       <div
         className="absolute inset-0 z-[2] hidden landscape:block pointer-events-none"
         style={{
@@ -45,7 +51,7 @@ export default function Hero() {
         }}
       ></div>
 
-      <div className="max-w-[1200px] mx-auto px-5 w-full relative z-[3] pt-8 landscape:py-6">
+      <div className="max-w-[1200px] mx-auto px-5 w-full shrink-0 relative z-[3] landscape:py-6">
         <div className="max-w-[600px] pl-0 md:pl-5">
           <h4
             className="hero-anim text-red uppercase tracking-[2px] text-sm font-bold mb-3"
