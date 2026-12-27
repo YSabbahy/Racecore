@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import ErrorBoundary from "./ErrorBoundary";
 
-function Bomb() {
+function Bomb(): never {
   throw new Error("boom");
 }
 

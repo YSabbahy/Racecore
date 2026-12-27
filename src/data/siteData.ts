@@ -1,10 +1,12 @@
+import type { Category } from "../types";
+import type { NavLink } from "../types";
 import categoryGear from "../assets/images/category-gear.webp";
 import categoryBikes from "../assets/images/racing-bikes.webp";
 import categorySuits from "../assets/images/category-suits.webp";
 
 import reviewerAvatar from "../assets/images/reviewer-avatar.webp";
 
-export const navLinks = [
+export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   {
     label: "Superbikes",
@@ -41,7 +43,11 @@ export const socialLinks = [
   { icon: "fab fa-youtube", href: "https://youtube.com" },
 ];
 
-export const tabMenu = [
+export const tabMenu: {
+  num: string;
+  label: string;
+  filter: { category?: Category; subcategory?: string } | null;
+}[] = [
   { num: "01", label: "ALL", filter: null },
   { num: "02", label: "TRACK BIKES", filter: { category: "superbikes" } },
   { num: "03", label: "HELMETS", filter: { subcategory: "Helmets" } },

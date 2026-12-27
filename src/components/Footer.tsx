@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { footerColumns } from "../data/siteData";
@@ -7,7 +8,7 @@ export default function Footer() {
   const { showToast } = useStore();
   const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
       showToast("Enter a valid email to sync");

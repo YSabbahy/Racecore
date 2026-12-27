@@ -1,9 +1,23 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { CartItem, Product } from "../types";
 import { ToastProvider, useToast } from "./ToastContext";
 
-const StoreContext = createContext(null);
+interface StoreValue {
+  cart: CartItem[];
+  wishlist: number[];
+  cartCount: number;
+  addToCart: (product: Product, qty?: number) => void;
+  removeFromCart: (id: number) => void;
+  updateQty: (id: number, qty: number) => void;
+  clearCart: () => void;
+  toggleWishlist: (product: Product) => void;
+  isWishlisted: (id: number) => boolean;
+  showToast: (message: string) => void;
+}
 
-function loadJSON(key, fallback) {
+const StoreContext = createContext<StoreValue | null>(null);
+
+function loadJSON<T>(key: string, fallback: T): T {
   try {
     const raw = window.localStorage.getItem(key);
     return raw ? JSON.parse(raw) : fallback;
@@ -12,9 +26,9 @@ function loadJSON(key, fallback) {
   }
 }
 
-function StoreProviderInner({ children }) {
-  const [cart, setCart] = useState(() => loadJSON("racecore_cart", []));
-  const [wishlist, setWishlist] = useState(() => loadJSON("racecore_wishlist", []));
+function StoreProviderInner({ children }: { children: ReactNode }) {
+  const [cart, setCart] = useState(() => loadJSON<CartItem[]>("racecore_cart", []));
+  const [wishlist, setWishlist] = useState(() => loadJSON<number[]>("racecore_wishlist", []));
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -30,7 +44,7 @@ function StoreProviderInner({ children }) {
   // means components consuming useStore only re-render when cart/wishlist
   // actually change — not on every StoreProvider render.
   const addToCart = useCallback(
-    (product, qty = 1) => {
+    (product: Product, qty = 1) => {
       setCart((prev) => {
         const existing = prev.find((i) => i.id === product.id);
         if (existing) {
@@ -45,12 +59,12 @@ function StoreProviderInner({ children }) {
     [showToast]
   );
 
-  const removeFromCart = useCallback((id) => {
+  const removeFromCart = useCallback((id: number) => {
     setCart((prev) => prev.filter((i) => i.id !== id));
   }, []);
 
   const updateQty = useCallback(
-    (id, qty) => {
+    (id: number, qty: number) => {
       if (qty < 1) return removeFromCart(id);
       setCart((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)));
     },
@@ -60,7 +74,7 @@ function StoreProviderInner({ children }) {
   const clearCart = useCallback(() => setCart([]), []);
 
   const toggleWishlist = useCallback(
-    (product) => {
+    (product: Product) => {
       setWishlist((prev) => {
         const exists = prev.includes(product.id);
         if (exists) {
@@ -74,7 +88,7 @@ function StoreProviderInner({ children }) {
     [showToast]
   );
 
-  const isWishlisted = useCallback((id) => wishlist.includes(id), [wishlist]);
+  const isWishlisted = useCallback((id: number) => wishlist.includes(id), [wishlist]);
 
   const cartCount = useMemo(
     () => cart.reduce((sum, i) => sum + i.qty, 0),
@@ -111,7 +125,7 @@ function StoreProviderInner({ children }) {
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
-export function StoreProvider({ children }) {
+export function StoreProvider({ children }: { children: ReactNode }) {
   return (
     <ToastProvider>
       <StoreProviderInner>{children}</StoreProviderInner>

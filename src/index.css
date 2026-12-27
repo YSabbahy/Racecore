@@ -192,22 +192,30 @@ body {
   z-index: 1;
   transition: opacity 0.4s ease;
 }
-.category-content {
-  transform: translateY(45px);
-  transition: transform 0.4s ease;
-}
-.category-card:hover .category-content {
-  transform: translateY(0);
+/* Hide "Shop Now" until hover only where a real pointer exists. On touch
+   screens it is always visible; keyboard focus reveals it too. */
+@media (hover: hover) and (pointer: fine) {
+  .category-content {
+    transform: translateY(45px);
+    transition: transform 0.4s ease;
+  }
+  .category-card:hover .category-content,
+  .category-card:focus-within .category-content {
+    transform: translateY(0);
+  }
+  .category-content a {
+    opacity: 0;
+  }
+  .category-card:hover .category-content a,
+  .category-card:focus-within .category-content a {
+    opacity: 1;
+  }
 }
 .category-content a {
-  opacity: 0;
   transition:
     opacity 0.3s ease,
     background-color 0.3s ease,
     box-shadow 0.3s ease;
-}
-.category-card:hover .category-content a {
-  opacity: 1;
 }
 .category-content a:hover {
   background-color: #cc1520;
@@ -337,4 +345,21 @@ body {
   color: #fff;
   padding-left: 10px;
   letter-spacing: 1px;
+}
+
+/* ---- Short screens: shrink the hero text so the text, the button and the
+   whole bike fit on the first screen without scrolling. ---- */
+@media (max-height: 700px) and (orientation: portrait) {
+  .hero h1 { font-size: 32px; }
+  .hero h4 { margin-bottom: 4px; }
+  .hero p { margin-top: 8px; font-size: 14px; }
+  .hero a { margin-top: 12px; padding-block: 10px; }
+  .hero > div:last-child { padding-top: 16px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero h1 { font-size: min(9vh, 4.2vw, 40px); }
+  .hero h4 { margin-bottom: 4px; font-size: 11px; }
+  .hero p { display: none; }
+  .hero a { margin-top: 12px; padding-block: 8px; }
+  .hero > div:last-child { padding-block: 8px; }
 }

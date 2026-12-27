@@ -2,7 +2,19 @@
 // unit tested directly without rendering the page or touching the router's
 // search params.
 
-export function filterAndSortProducts(products, { category = "all", sub = "", q = "", sort = "featured" } = {}) {
+export interface ShopFilters {
+  category?: string;
+  sub?: string;
+  q?: string;
+  sort?: string;
+}
+
+type Filterable = { title: string; category: string; subcategory: string; price: number };
+
+export function filterAndSortProducts<P extends Filterable>(
+  products: P[],
+  { category = "all", sub = "", q = "", sort = "featured" }: ShopFilters = {}
+): P[] {
   let list = [...products];
 
   if (category !== "all") {

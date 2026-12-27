@@ -3,7 +3,7 @@ import { useEffect } from "react";
 const SITE_NAME = "RaceCore";
 const DEFAULT_IMAGE = "/og-default.jpg";
 
-function setMeta(attr, key, content) {
+function setMeta(attr: "name" | "property", key: string, content?: string) {
   if (!content) return;
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -27,7 +27,14 @@ function setMeta(attr, key, content) {
  * platforms needs prerendering or SSR for each route — this hook can't
  * substitute for that on its own.
  */
-export default function useSEO({ title, description, image, url }) {
+interface SEOOptions {
+  title?: string;
+  description?: string;
+  image?: string;
+  url?: string;
+}
+
+export default function useSEO({ title, description, image, url }: SEOOptions) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
     document.title = fullTitle;

@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { useStore } from "../context/StoreContext";
 import { formatPrice } from "../data/products";
+import type { Product } from "../types";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product }: { product: Product }) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const { title, image, price, oldPrice, slug } = product;
   const wishlisted = isWishlisted(product.id);
@@ -60,11 +61,11 @@ export default function ProductCard({ product }) {
           </h3>
           <div className="flex gap-2 sm:gap-4 items-center justify-center">
             <span className="text-red font-black text-sm sm:text-lg">
-              {typeof price === "number" ? formatPrice(price) : price}
+              {formatPrice(price)}
             </span>
             {oldPrice && (
               <span className="text-text-dim line-through text-xs sm:text-sm">
-                {typeof oldPrice === "number" ? formatPrice(oldPrice) : oldPrice}
+                {formatPrice(oldPrice)}
               </span>
             )}
           </div>

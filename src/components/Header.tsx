@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { navLinks, utilityLinks, socialLinks } from "../data/siteData";
@@ -13,7 +14,7 @@ export default function Header() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsMenuOpen(false);
         setIsSearchOpen(false);
@@ -30,7 +31,7 @@ export default function Header() {
     };
   }, [isMenuOpen, isSearchOpen]);
 
-  const handleSearchSubmit = (e) => {
+  const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
     setIsSearchOpen(false);
     navigate(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);

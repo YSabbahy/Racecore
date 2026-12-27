@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import type { NavLink } from "../types";
 
 /**
  * A nav item with a submenu that used to only open on CSS `:hover`, which
@@ -11,9 +12,9 @@ import { Link } from "react-router-dom";
  * touch-operable by default), and one piece of state drives the menu for
  * mouse, keyboard, and touch alike instead of relying on :hover.
  */
-export default function NavDropdown({ link }) {
+export default function NavDropdown({ link }: { link: NavLink }) {
   const [open, setOpen] = useState(false);
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLLIElement>(null);
   const menuId = useId();
 
   useEffect(() => {
@@ -21,21 +22,21 @@ export default function NavDropdown({ link }) {
 
     const node = containerRef.current;
 
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         node?.querySelector("button")?.focus();
       }
     };
-    const handleClickOutside = (e) => {
-      if (node && !node.contains(e.target)) {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (node && !node.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     // Closing on focus leaving the whole item covers Tab-ing past the last
     // submenu link, so the menu doesn't stay open once focus has moved on.
-    const handleFocusOut = (e) => {
-      if (node && !node.contains(e.relatedTarget)) {
+    const handleFocusOut = (e: FocusEvent) => {
+      if (node && !node.contains(e.relatedTarget as Node | null)) {
         setOpen(false);
       }
     };
@@ -87,7 +88,7 @@ export default function NavDropdown({ link }) {
           open ? "nav-dropdown-menu--open" : ""
         }`}
       >
-        {link.dropdown.map((item) => (
+        {link.dropdown?.map((item) => (
           <li key={item.label} className="w-full">
             <Link
               to={item.href}

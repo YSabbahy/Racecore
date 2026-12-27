@@ -1,6 +1,7 @@
-/** @type {import('tailwindcss').Config} */
+import type { Config } from "tailwindcss";
+
 export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     screens: {
       sm: "480px",
@@ -31,14 +32,14 @@ export default {
       },
       keyframes: {
         pageFadeIn: {
-          to: { opacity: 1 },
+          to: { opacity: "1" },
         },
         heroIn: {
-          to: { opacity: 1, transform: "translateY(0)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
         slideUp: {
-          "0%": { opacity: 0, transform: "translateY(50px)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
+          "0%": { opacity: "0", transform: "translateY(50px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
         pulseBorder: {
           "0%": { borderColor: "#1a1a1a" },
@@ -55,4 +56,4 @@ export default {
     },
   },
   plugins: [],
-};
+} satisfies Config;

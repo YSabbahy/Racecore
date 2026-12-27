@@ -1,3 +1,4 @@
+import type { Product } from "../types";
 import egorMyznik from "../assets/images/helmet-fox-racing-v3-pro.webp";
 import isaacMaffeis from "../assets/images/exhaust-titanium-dual-main.webp";
 import lucasT from "../assets/images/superbike-ducati-panigale-v2.webp";
@@ -23,13 +24,13 @@ import jacket1 from "../assets/images/jacket-racecore-track-main.webp";
 import jacket2 from "../assets/images/jacket-racecore-track-detail-1.webp";
 import jacket3 from "../assets/images/jacket-racecore-track-detail-2.webp";
 
-const slugify = (s) =>
+const slugify = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-export const products = [
+const catalog: Omit<Product, "slug">[] = [
   {
     id: 1,
     title: "Fox Racing V3 Pro Helmet",
@@ -188,13 +189,14 @@ export const products = [
   },
 ];
 
-products.forEach((p) => {
-  p.slug = `${slugify(p.title)}-${p.id}`;
-});
+export const products: Product[] = catalog.map((p) => ({
+  ...p,
+  slug: `${slugify(p.title)}-${p.id}`,
+}));
 
 export const trendingProducts = products.slice(0, 6);
 
-export const getProductBySlug = (slug) =>
+export const getProductBySlug = (slug: string | undefined) =>
   products.find((p) => p.slug === slug);
 
-export const formatPrice = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const formatPrice = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

@@ -1,10 +1,19 @@
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
 import useSEO from "../hooks/useSEO";
 
-function loadUser() {
+const EMPTY_FORM = { name: "", email: "", password: "" };
+type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
+
+interface User {
+  name: string;
+  email: string;
+}
+
+function loadUser(): User | null {
   try {
     const raw = window.localStorage.getItem("racecore_user");
     return raw ? JSON.parse(raw) : null;
@@ -15,19 +24,19 @@ function loadUser() {
 
 export default function Account() {
   const { showToast } = useStore();
-  const [user, setUser] = useState(loadUser);
+  const [user, setUser] = useState<User | null>(loadUser);
   useSEO({
     title: user ? "My Account" : "Sign In",
     description: "Sign in to your RaceCore account.",
   });
   const [mode, setMode] = useState("login");
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
-  const [errors, setErrors] = useState({});
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const validate = () => {
-    const next = {};
+    const next: FormErrors = {};
     if (mode === "register" && !form.name.trim()) next.name = "Required";
     if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
     if (form.password.length < 4) next.password = "At least 4 characters";
@@ -35,7 +44,7 @@ export default function Account() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     const profile = { name: form.name || form.email.split("@")[0], email: form.email };

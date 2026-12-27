@@ -1,12 +1,22 @@
-import { Component } from "react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
+
+interface Props {
+  children: ReactNode;
+  fallback?: (reset: () => void) => ReactNode;
+  onReset?: () => void;
+}
+
+interface State {
+  hasError: boolean;
+}
 
 // Class components are the only way to catch render errors in React today
 // (there's no hook equivalent of componentDidCatch/getDerivedStateFromError).
 // Without this, any unhandled error thrown while rendering a component
 // unmounts the whole React tree and leaves the visitor staring at a blank
 // white page with no way back.
-export default class ErrorBoundary extends Component {
-  constructor(props) {
+export default class ErrorBoundary extends Component<Props, State> {
+  constructor(props: Props) {
     super(props);
     this.state = { hasError: false };
   }
@@ -15,7 +25,7 @@ export default class ErrorBoundary extends Component {
     return { hasError: true };
   }
 
-  componentDidCatch(error, errorInfo) {
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // Swap this for real error reporting (Sentry, LogRocket, etc.) when one
     // is wired up. Logging keeps the error visible in the console during
     // development instead of failing silently.

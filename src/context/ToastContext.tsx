@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 // Toast state lives in its own context, separate from StoreContext (cart /
 // wishlist). Every add-to-cart or wishlist toggle fires a toast, and if that
@@ -7,10 +7,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 // etc.) would re-render each time a toast appeared or disappeared — even
 // though none of that UI actually depends on the toast. Splitting it out
 // means only the toast bubble itself re-renders on show/hide.
-const ToastContext = createContext(null);
+const ToastContext = createContext<{ showToast: (message: string) => void } | null>(null);
 
-export function ToastProvider({ children }) {
-  const [toast, setToast] = useState(null);
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toast, setToast] = useState<{ message: string; id: number } | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -21,7 +21,7 @@ export function ToastProvider({ children }) {
   // useCallback keeps this function reference stable across renders, so
   // consumers (like StoreContext) that put it in their own memoized value
   // don't get a "changed" dependency just because the toast text changed.
-  const showToast = useCallback((message) => {
+  const showToast = useCallback((message: string) => {
     setToast({ message, id: Date.now() });
   }, []);
 

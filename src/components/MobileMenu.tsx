@@ -2,10 +2,15 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { navLinks, utilityLinks } from "../data/siteData";
 
-export default function MobileMenu({ isOpen, onClose }) {
-  const [openSubmenu, setOpenSubmenu] = useState(null);
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
+}
 
-  const toggleSubmenu = (label) => {
+export default function MobileMenu({ isOpen, onClose }: Props) {
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+
+  const toggleSubmenu = (label: string) => {
     setOpenSubmenu((prev) => (prev === label ? null : label));
   };
 

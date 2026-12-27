@@ -2,7 +2,7 @@ import { useParams, Navigate } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import useSEO from "../hooks/useSEO";
 
-const CONTENT = {
+const CONTENT: Record<string, { title: string; text: string }> = {
   telemetry: {
     title: "Telemetry",
     text: "Every RaceCore-equipped bike streams live telemetry — lean angle, throttle position, brake pressure, and lap sectors — straight to your phone so you can review and improve every session.",
@@ -27,7 +27,7 @@ const CONTENT = {
 
 export default function Info() {
   const { slug } = useParams();
-  const entry = CONTENT[slug];
+  const entry = slug ? CONTENT[slug] : undefined;
   useSEO({ title: entry?.title, description: entry?.text });
 
   if (!entry) return <Navigate to="/" replace />;

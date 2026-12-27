@@ -36,4 +36,4 @@ Every link in the header, footer, mobile menu, and product cards now goes to a r
 - The account system stores your name/email in `localStorage` on your device only; it isn't a real user database.
 - Dealer/event data is illustrative placeholder content, not a live feed.
 
-If you want real payments, real auth, or a real inventory database behind this, that needs a backend (e.g. Stripe for payments, a proper auth provider, and a database) — the frontend here is structured so wiring those in is a matter of swapping the demo logic in `src/context/StoreContext.jsx`, `src/pages/Checkout.jsx`, and `src/pages/Account.jsx` for real API calls.
+If you want real payments, real auth, or a real inventory database behind this, that needs a backend (e.g. Stripe for payments, a proper auth provider, and a database) — the frontend here is structured so wiring those in is a matter of swapping the demo logic in `src/context/StoreContext.tsx`, `src/pages/Checkout.tsx`, and `src/pages/Account.tsx` for real API calls.

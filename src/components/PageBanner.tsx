@@ -1,4 +1,10 @@
-export default function PageBanner({ eyebrow, title, subtitle }) {
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+}
+
+export default function PageBanner({ eyebrow, title, subtitle }: Props) {
   return (
     <div className="w-full border-b border-line bg-[#0a0a0a] py-12 sm:py-16 px-5">
       <div className="max-w-[1200px] mx-auto text-center">

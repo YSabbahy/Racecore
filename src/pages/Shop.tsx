@@ -36,7 +36,7 @@ export default function Shop() {
     [category, sub, q, sort]
   );
 
-  const setCategory = (key) => {
+  const setCategory = (key: string) => {
     const next = new URLSearchParams(searchParams);
     if (key === "all") next.delete("category");
     else next.set("category", key);

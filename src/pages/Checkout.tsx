@@ -1,3 +1,4 @@
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
@@ -6,19 +7,15 @@ import { products, formatPrice } from "../data/products";
 import { resolveCartItems, computeCartTotals } from "../lib/cart";
 import useSEO from "../hooks/useSEO";
 
+const EMPTY_FORM = { name: "", email: "", address: "", city: "", zip: "", card: "" };
+type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
+
 export default function Checkout() {
   const { cart, clearCart } = useStore();
   const navigate = useNavigate();
   useSEO({ title: "Checkout", description: "Complete your RaceCore order." });
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    address: "",
-    city: "",
-    zip: "",
-    card: "",
-  });
-  const [errors, setErrors] = useState({});
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const items = resolveCartItems(cart, products);
   const { shipping, total } = computeCartTotals(items);
@@ -40,12 +37,12 @@ export default function Checkout() {
     );
   }
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const validate = () => {
-    const next = {};
+    const next: FormErrors = {};
     if (!form.name.trim()) next.name = "Required";
     if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
     if (!form.address.trim()) next.address = "Required";
@@ -56,7 +53,7 @@ export default function Checkout() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     const orderId = `RC-${Date.now().toString().slice(-8)}`;

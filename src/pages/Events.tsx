@@ -3,7 +3,15 @@ import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
 import useSEO from "../hooks/useSEO";
 
-const EVENTS = [
+interface RaceEvent {
+  id: number;
+  name: string;
+  date: string;
+  location: string;
+  spots: number;
+}
+
+const EVENTS: RaceEvent[] = [
   { id: 1, name: "RaceCore Track Day — Silverstone", date: "Oct 18, 2026", location: "Silverstone, UK", spots: 12 },
   { id: 2, name: "Superbike Showdown", date: "Nov 2, 2026", location: "Laguna Seca, USA", spots: 5 },
   { id: 3, name: "Winter Gear Expo", date: "Dec 6, 2026", location: "Munich, Germany", spots: 20 },
@@ -16,9 +24,9 @@ export default function Events() {
     title: "Events",
     description: "Track days, expos, and race meets where RaceCore riders show up.",
   });
-  const [registered, setRegistered] = useState([]);
+  const [registered, setRegistered] = useState<number[]>([]);
 
-  const register = (event) => {
+  const register = (event: RaceEvent) => {
     setRegistered((prev) => [...prev, event.id]);
     showToast(`You're registered for ${event.name}`);
   };

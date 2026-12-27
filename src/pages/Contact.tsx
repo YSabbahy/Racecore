@@ -1,7 +1,11 @@
+import type { ChangeEvent, FormEvent } from "react";
 import { useState } from "react";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
 import useSEO from "../hooks/useSEO";
+
+const EMPTY_FORM = { name: "", email: "", message: "" };
+type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
 
 export default function Contact() {
   const { showToast } = useStore();
@@ -9,15 +13,15 @@ export default function Contact() {
     title: "Contact Us",
     description: "Questions about fitment, orders, or dealer access — get in touch with RaceCore.",
   });
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const next = {};
+    const next: FormErrors = {};
     if (!form.name.trim()) next.name = "Required";
     if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
     if (!form.message.trim()) next.message = "Tell us something";
@@ -25,7 +29,7 @@ export default function Contact() {
     if (Object.keys(next).length) return;
     setSent(true);
     showToast("Message sent to the RaceCore pit crew");
-    setForm({ name: "", email: "", message: "" });
+    setForm(EMPTY_FORM);
   };
 
   return (

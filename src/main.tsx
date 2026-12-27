@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./index.css";
-import App from "./App.jsx";
+import App from "./App";
 import { StoreProvider } from "./context/StoreContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 
@@ -17,7 +17,7 @@ if (redirect) {
   window.history.replaceState(null, "", redirect);
 }
 
-createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {/* Last-resort net: catches errors outside Layout too (Header, the
         router itself, StoreProvider), so a bug there can't blank the whole
