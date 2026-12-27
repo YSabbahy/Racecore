@@ -19,7 +19,7 @@ export default function ProductSection() {
   }, [activeFilter]);
 
   return (
-    <section className="bg-bg pt-8 pb-[60px] sm:py-[60px] font-poppins">
+    <section className="bg-bg py-16 sm:py-24 font-poppins">
       <div className="max-w-[1200px] mx-auto mb-8 px-5 pb-4 flex flex-col md:flex-row justify-between items-start md:items-end flex-wrap gap-5 border-b-2 border-red">
         <h2 className="text-text text-[1.7rem] sm:text-[2.2rem] font-black uppercase tracking-wide m-0">
           <span className="text-red mr-1">HOT</span> RELEASES
@@ -35,7 +35,7 @@ export default function ProductSection() {
                 setActiveTab(tab.num);
               }}
               className={`no-underline text-[0.85rem] sm:text-[0.95rem] font-extrabold uppercase flex items-start gap-1 transition-colors ${
-                activeTab === tab.num ? "text-white" : "text-text-dimmer"
+                activeTab === tab.num ? "text-white" : "text-text-dim hover:text-white"
               }`}
             >
               <span

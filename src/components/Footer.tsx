@@ -44,7 +44,7 @@ export default function Footer() {
           <Link to="/" className="text-3xl sm:text-[32px] text-white block mb-3">
             <span className="text-red">RACE</span>CORE
           </Link>
-          <p className="text-[#666] text-sm max-w-[220px]">
+          <p className="text-[#8a8a8a] text-sm max-w-[220px]">
             Precision-engineered motorcycles and race gear for riders who accept nothing less than the podium.
           </p>
         </div>
@@ -59,7 +59,7 @@ export default function Footer() {
                 <li key={item.label} className="py-1.5">
                   <Link
                     to={item.href}
-                    className="footer-link text-[#777] text-sm hover:text-red transition-colors"
+                    className="footer-link text-[#999] text-sm hover:text-red transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -70,7 +70,7 @@ export default function Footer() {
         ))}
       </section>
 
-      <p className="text-center text-[#444] text-xs mt-12">
+      <p className="text-center text-[#8a8a8a] text-xs mt-12">
         © {new Date().getFullYear()} RaceCore. All rights reserved.
       </p>
     </footer>

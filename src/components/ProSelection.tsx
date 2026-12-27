@@ -9,7 +9,7 @@ export default function ProSelection() {
   const { addToCart } = useStore();
 
   return (
-    <section className="max-w-[1200px] mx-auto my-[60px] px-5 font-poppins">
+    <section className="max-w-[1200px] mx-auto py-16 sm:py-24 px-5 font-poppins">
       <div className="mb-10 text-center">
         <h2 className="text-white text-2xl sm:text-[32px] uppercase tracking-[2px] mb-2.5">
           <span className="text-red">The Pro</span> Selection

@@ -56,7 +56,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
         <div className="product-info mt-4 text-center px-1 sm:px-2.5 transition-transform duration-500">
-          <h3 className="text-text text-sm sm:text-base lg:text-lg font-extrabold uppercase tracking-wide mb-2 sm:mb-3 truncate">
+          <h3 className="text-text text-sm sm:text-base lg:text-lg font-extrabold uppercase tracking-wide mb-2 sm:mb-3 line-clamp-2 leading-snug min-h-[2.75em]">
             {title}
           </h3>
           <div className="flex gap-2 sm:gap-4 items-center justify-center">

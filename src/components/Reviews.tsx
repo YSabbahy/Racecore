@@ -9,7 +9,7 @@ export default function Reviews() {
   const next = () => setIndex((i) => (i === reviews.length - 1 ? 0 : i + 1));
 
   return (
-    <section className="bg-[#0c0c0c] py-16 sm:py-20 border-t border-b border-[#2d2d2d]">
+    <section className="bg-[#0c0c0c] py-16 sm:py-24 border-t border-b border-[#2d2d2d]">
       <div className="max-w-[900px] mx-auto relative px-12 sm:px-[60px]">
         <button
           aria-label="Previous review"

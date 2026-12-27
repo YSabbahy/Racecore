@@ -14,8 +14,6 @@ body {
   font-family: "Inter", sans-serif;
   overflow-x: hidden;
   line-height: 1.6;
-  opacity: 0;
-  animation: pageFadeIn 0.8s ease forwards;
 }
 
 ::selection {
@@ -232,9 +230,9 @@ body {
     border-color 0.4s ease;
 }
 .product-card:hover {
-  transform: rotateY(-12deg) rotateX(6deg);
+  transform: translateY(-6px);
   border-color: #cc1520;
-  box-shadow: -15px 15px 30px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 .product-card::after,
 .product-card::before {
@@ -261,9 +259,6 @@ body {
 .product-card:hover .product-img {
   transform: scale(1.03);
   opacity: 0.8;
-}
-.product-card:hover .product-info {
-  transform: translateZ(25px);
 }
 
 /* Icon overlay (cart / wishlist / quick view): only devices with a real
@@ -362,4 +357,17 @@ body {
   .hero p { display: none; }
   .hero a { margin-top: 12px; padding-block: 8px; }
   .hero > div:last-child { padding-block: 8px; }
+}
+
+html { -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+a:focus-visible, button:focus-visible { outline: 2px solid #cc1520; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

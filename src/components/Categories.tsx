@@ -3,7 +3,7 @@ import { categories } from "../data/siteData";
 
 export default function Categories() {
   return (
-    <div className="w-full bg-bg flex flex-col sm:flex-row justify-between max-w-[1200px] mx-auto my-8 mb-8 sm:mb-[60px] px-5 gap-5">
+    <div className="w-full bg-bg flex flex-col sm:flex-row justify-between max-w-[1200px] mx-auto pt-16 sm:pt-24 px-5 gap-5 sm:gap-6">
       {categories.map((cat) => (
         <div
           key={cat.id}
