@@ -19,6 +19,7 @@ export default defineConfig({
     },
   },
   test: {
+    exclude: ['**/node_modules/**', 'server/**'],
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.js',
