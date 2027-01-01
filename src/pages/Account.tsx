@@ -1,9 +1,10 @@
 import type { ChangeEvent, FormEvent } from "react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
 import useSEO from "../hooks/useSEO";
+import { api } from "../lib/api";
 
 const EMPTY_FORM = { name: "", email: "", password: "" };
 type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
@@ -13,18 +14,14 @@ interface User {
   email: string;
 }
 
-function loadUser(): User | null {
-  try {
-    const raw = window.localStorage.getItem("racecore_user");
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
 export default function Account() {
   const { showToast } = useStore();
-  const [user, setUser] = useState<User | null>(loadUser);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const navigate = useNavigate();
+  const from: string | undefined = useLocation().state?.from;
   useSEO({
     title: user ? "My Account" : "Sign In",
     description: "Sign in to your RaceCore account.",
@@ -33,31 +30,64 @@ export default function Account() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
 
+  useEffect(() => {
+    api<{ user: User }>("/api/auth/me")
+      .then((data) => setUser(data.user))
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, []);
+
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const validate = () => {
     const next: FormErrors = {};
     if (mode === "register" && !form.name.trim()) next.name = "Required";
     if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
-    if (form.password.length < 4) next.password = "At least 4 characters";
+    if (mode === "register" && form.password.length < 8) next.password = "At least 8 characters";
+    else if (!form.password) next.password = "Required";
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
-    const profile = { name: form.name || form.email.split("@")[0], email: form.email };
-    window.localStorage.setItem("racecore_user", JSON.stringify(profile));
-    setUser(profile);
-    showToast(mode === "login" ? "Welcome back!" : "Account created — welcome!");
+    if (busy || !validate()) return;
+    setBusy(true);
+    setServerError("");
+    try {
+      const { email, password, name } = form;
+      await api(`/api/auth/${mode}`, {
+        method: "POST",
+        body: JSON.stringify(mode === "login" ? { email, password } : { name, email, password }),
+      });
+      // Fails if the browser blocked the session cookie.
+      const data = await api<{ user: User }>("/api/auth/me").catch(() => {
+        throw new Error("Signed in, but your browser blocked the session cookie.");
+      });
+      setUser(data.user);
+      setForm(EMPTY_FORM);
+      showToast(mode === "login" ? "Welcome back!" : "Account created — welcome!");
+      if (from) navigate(from, { replace: true });
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : "Something went wrong");
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const logout = () => {
-    window.localStorage.removeItem("racecore_user");
-    setUser(null);
-    showToast("Signed out");
+  const logout = async () => {
+    try {
+      await api("/api/auth/logout", { method: "POST" });
+      setUser(null);
+      showToast("Signed out");
+    } catch {
+      showToast("Couldn't sign out, try again");
+    }
   };
+
+  if (loading) {
+    return <p className="text-text-muted text-center py-24">Loading...</p>;
+  }
 
   if (user) {
     return (
@@ -112,9 +142,11 @@ export default function Account() {
             <input id="account-password" type="password" name="password" value={form.password} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
             {errors.password && <p className="text-red text-xs mt-1">{errors.password}</p>}
           </div>
+          {serverError && <p role="alert" className="text-red text-sm">{serverError}</p>}
           <button
             type="submit"
-            className="w-full py-3 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
+            disabled={busy}
+            className="disabled:opacity-50 w-full py-3 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
           >
             {mode === "login" ? "Sign In" : "Create Account"}
           </button>
@@ -127,9 +159,6 @@ export default function Account() {
           >
             {mode === "login" ? "Create an account" : "Sign in"}
           </button>
-        </p>
-        <p className="text-text-dim text-xs text-center mt-4">
-          Demo account system — stored on this device only, no real backend.
         </p>
       </div>
     </>

@@ -22,6 +22,6 @@ export default defineConfig({
     exclude: ['**/node_modules/**', 'server/**'],
     environment: 'jsdom',
     globals: true,
-    setupFiles: './src/test/setup.js',
+    setupFiles: './src/test/setup.ts',
   },
 })

@@ -1,5 +1,5 @@
 import type { ChangeEvent, FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
@@ -7,6 +7,7 @@ import { formatPrice } from "../data/products";
 import { useProducts } from "../hooks/useProducts";
 import { resolveCartItems, computeCartTotals } from "../lib/cart";
 import useSEO from "../hooks/useSEO";
+import { api, ApiError } from "../lib/api";
 
 const EMPTY_FORM = { name: "", email: "", address: "", city: "", zip: "", card: "" };
 type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
@@ -18,6 +19,21 @@ export default function Checkout() {
   useSEO({ title: "Checkout", description: "Complete your RaceCore order." });
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
+  // Same order retried = same key, so the server never creates it twice.
+  const attempt = useRef({ body: "", key: "" });
+
+  const goToLogin = () => navigate("/account", { replace: true, state: { from: "/checkout" } });
+
+  // Orders need an account: ask for sign-in before the user fills the form.
+  useEffect(() => {
+    if (!cart.length) return;
+    api("/api/auth/me").catch((error) => {
+      if (error instanceof ApiError && error.status === 401) goToLogin();
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const items = resolveCartItems(cart, products);
   const { shipping, total } = computeCartTotals(items);
@@ -55,12 +71,35 @@ export default function Checkout() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
-    const orderId = `RC-${Date.now().toString().slice(-8)}`;
-    clearCart();
-    navigate("/order-confirmation", { state: { orderId, total, name: form.name } });
+    if (submitting || !validate()) return;
+
+    // The card number stays in the browser: the server rejects card data.
+    const { card: _card, ...shippingDetails } = form;
+    const body = JSON.stringify({
+      items: items.map(({ product, qty }) => ({ id: product.id, qty })),
+      shipping: shippingDetails,
+    });
+    if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
+
+    setSubmitting(true);
+    setServerError("");
+    try {
+      const { order } = await api<{ order: { id: number; total_cents: number } }>("/api/orders", {
+        method: "POST",
+        headers: { "Idempotency-Key": attempt.current.key },
+        body,
+      });
+      navigate("/order-confirmation", {
+        state: { orderId: order.id, total: order.total_cents / 100, name: form.name },
+      });
+      clearCart();
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) return goToLogin();
+      setServerError(error instanceof Error ? error.message : "Something went wrong");
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -107,11 +146,14 @@ export default function Checkout() {
             <p className="text-text-dim text-xs mt-2">This is a demo store — no real payment is processed.</p>
           </div>
 
+          {serverError && <p role="alert" className="text-red text-sm">{serverError}</p>}
+
           <button
             type="submit"
-            className="w-full py-3.5 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
+            disabled={submitting}
+            className="disabled:opacity-50 w-full py-3.5 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
           >
-            Place Order — {formatPrice(total)}
+            {submitting ? "Placing order..." : `Place Order — ${formatPrice(total)}`}
           </button>
         </form>
 

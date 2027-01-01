@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { products as localProducts } from "../data/products";
 import type { Product } from "../types";
-
-const API_URL = import.meta.env.VITE_API_URL ?? "https://racecore-api.vercel.app";
+import { API_URL } from "../lib/api";
 
 type ApiProduct = {
   id: number;
