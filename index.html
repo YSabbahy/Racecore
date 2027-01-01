@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RaceCore — precision-engineered superbikes, race-ready gear, and performance parts." />
+    <link rel="icon" type="image/svg+xml" href="/Racecore/favicon.svg" />
+    <link rel="stylesheet" href="/Racecore/css/icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Only the weights actually used by className (grep-verified) are
+         requested here. Inter 300 and Poppins 500 were previously loaded on
+         every page but never referenced by any font-* class in the app —
+         pure dead weight on the critical path. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@400;700;800;900&display=swap"
+    />
+    <!-- Fetch the hero photo before React runs. -->
+    <link rel="preload" as="image" fetchpriority="high" href="/Racecore/assets/hero-wide-BxzgyuDa.webp" media="(orientation: landscape)" />
+    <link rel="preload" as="image" fetchpriority="high" href="/Racecore/assets/hero-portrait-CYZN_SGa.webp" media="(orientation: portrait)" />
+    <title>RACECORE</title>
+
+    <!-- Open Graph / Twitter defaults. These are the tags a link-preview bot
+         actually sees (Facebook, WhatsApp, Slack, etc. fetch raw HTML and
+         don't run JS), so they need real values here, not just via JS.
+         src/hooks/useSEO.js overwrites these client-side per page for
+         anything that DOES render JS, and for the browser tab title. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RaceCore" />
+    <meta property="og:title" content="RaceCore — Precision-Engineered Superbikes & Race Gear" />
+    <meta property="og:description" content="RaceCore — precision-engineered superbikes, race-ready gear, and performance parts." />
+    <meta property="og:image" content="/Racecore/og-default.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RaceCore — Precision-Engineered Superbikes & Race Gear" />
+    <meta name="twitter:description" content="RaceCore — precision-engineered superbikes, race-ready gear, and performance parts." />
+    <meta name="twitter:image" content="/Racecore/og-default.jpg" />
+    <script type="module" crossorigin src="/Racecore/assets/index-DFASiyJ1.js"></script>
+    <link rel="modulepreload" crossorigin href="/Racecore/assets/rolldown-runtime-CbXtAM7H.js">
+    <link rel="modulepreload" crossorigin href="/Racecore/assets/react-vendor-DhZxCjTe.js">
+    <link rel="stylesheet" crossorigin href="/Racecore/assets/index-DzozHKj0.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

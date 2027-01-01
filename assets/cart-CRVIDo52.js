@@ -1,0 +1,1 @@
+function e(e,t){return e.map(e=>({...e,product:t.find(t=>t.id===e.id)})).filter(e=>!!e.product)}function t(e){let t=e.reduce((e,t)=>e+t.product.price*t.qty,0),n=t>200||t===0?0:15;return{subtotal:t,shipping:n,total:t+n}}export{e as n,t};
