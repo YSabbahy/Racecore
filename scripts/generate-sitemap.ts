@@ -42,6 +42,7 @@ function getProductRoutes() {
 const staticRoutes = [
   { path: "", changefreq: "weekly", priority: "1.0" },
   { path: "shop", changefreq: "daily", priority: "0.9" },
+  { path: "kit", changefreq: "monthly", priority: "0.7" },
   { path: "events", changefreq: "weekly", priority: "0.6" },
   { path: "track-days", changefreq: "monthly", priority: "0.5" },
   { path: "warranty", changefreq: "monthly", priority: "0.4" },

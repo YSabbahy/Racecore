@@ -4,8 +4,6 @@ import categoryGear from "../assets/images/category-gear.webp";
 import categoryBikes from "../assets/images/racing-bikes.webp";
 import categorySuits from "../assets/images/category-suits.webp";
 
-import reviewerAvatar from "../assets/images/reviewer-avatar.webp";
-
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   {
@@ -26,6 +24,7 @@ export const navLinks: NavLink[] = [
       { label: "Boots", href: "/shop?category=gear&sub=Boots" },
     ],
   },
+  { label: "Build Your Kit", href: "/kit" },
   { label: "Events", href: "/events" },
   { label: "Contact", href: "/contact" },
 ];
@@ -63,19 +62,16 @@ export const categories = [
 export const reviews = [
   {
     text: "The Ducati Panigale V2 I ordered from RaceCore is an absolute beast on the track. Performance is unmatched, and the delivery was blazing fast. Highly recommended!",
-    avatar: reviewerAvatar,
     name: "Alex Morgan",
     role: "Pro Track Rider",
   },
   {
     text: "RaceCore's gear kept me protected through a nasty highside at the last track day. The suit and boots are worth every dollar.",
-    avatar: reviewerAvatar,
     name: "Jamie Chen",
     role: "Amateur Racer",
   },
   {
     text: "Ordered a full exhaust system and it fit perfectly on the first try. Customer support walked me through fitment before I even bought it.",
-    avatar: reviewerAvatar,
     name: "Sam Rivera",
     role: "Track Day Regular",
   },

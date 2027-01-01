@@ -5,7 +5,7 @@ export default function AnnouncementBar() {
     <div className="w-full bg-gradient-to-r from-bg via-[#181818] to-bg text-text-muted py-3 text-center border-t border-b border-red/35 relative z-[999]">
       <div className="max-w-[1200px] mx-auto px-5">
         <p className="text-[13px] tracking-wide m-0">
-          Sale Up To <span className="text-red font-black uppercase">50%</span>{" "}
+          Sale Up To <span className="text-red font-black uppercase">19%</span>{" "}
           Biggest Discounts. Hurry! Limited Period Offer{" "}
           <Link
             to="/shop"
