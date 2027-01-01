@@ -38,7 +38,6 @@ import img_49 from "../assets/products/49.webp";
 import img_50 from "../assets/products/50.webp";
 import img_51 from "../assets/products/51.webp";
 import img_52 from "../assets/products/52.webp";
-import img_53 from "../assets/products/53.webp";
 import img_54 from "../assets/products/54.webp";
 import img_55 from "../assets/products/55.webp";
 
@@ -59,7 +58,6 @@ const gallery: Record<number, string[]> = {
   50: [img_50],
   51: [img_51],
   52: [img_52],
-  53: [img_53],
   54: [img_54],
   55: [img_55],
   1: [img_1],
@@ -235,7 +233,6 @@ const catalog: Omit<Product, "slug" | "image" | "images">[] = [
   { id: 50, title: "Honda Oil Filter", subcategory: "Engine", category: "parts", price: 14, rating: 4.5, description: "Honda oil filter." },
   { id: 51, title: "Gloss Black Side Panel", subcategory: "Bodywork", category: "parts", price: 89, rating: 4.5, description: "Replacement side fairing panel in gloss black." },
   { id: 52, title: "Smoked Light Lens Kit", subcategory: "Bodywork", category: "parts", price: 39, rating: 4.5, description: "Smoked lens cover with mounting hardware." },
-  { id: 53, title: "BMW S1000RR Race Livery", subcategory: "Track Series", category: "superbikes", price: 27900, rating: 4.5, description: "BMW S1000RR in a blue race livery." },
   { id: 54, title: "BMW S1000RR Safety Bike", subcategory: "Track Series", category: "superbikes", price: 23500, rating: 4.5, description: "BMW S1000RR in blue, white and red." },
   { id: 55, title: "Race Bike Red No. 74", subcategory: "Track Series", category: "superbikes", price: 21900, rating: 4.5, description: "Red track-prepared race bike." },
 ];
