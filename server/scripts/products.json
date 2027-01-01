@@ -358,5 +358,140 @@
   "subcategory": "Workshop",
   "price_cents": 15899,
   "stock": 10
+ },
+ {
+  "id": 41,
+  "title": "Acerbis Full-Face Helmet White Red",
+  "description": "Acerbis full-face helmet in white with red and black graphics.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 22900,
+  "stock": 10
+ },
+ {
+  "id": 42,
+  "title": "Acerbis Full-Face Helmet Gloss White",
+  "description": "Acerbis full-face helmet in gloss white.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 19900,
+  "stock": 10
+ },
+ {
+  "id": 43,
+  "title": "Acerbis Full-Face Helmet Blue",
+  "description": "Acerbis full-face helmet in blue, white and red.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 23900,
+  "stock": 10
+ },
+ {
+  "id": 44,
+  "title": "AGV K1 Rose Graphic Helmet",
+  "description": "AGV full-face helmet with a rose graphic.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 31900,
+  "stock": 10
+ },
+ {
+  "id": 45,
+  "title": "Alpinestars Leather Jacket Black Orange",
+  "description": "Alpinestars leather riding jacket in black with orange stripes.",
+  "category": "gear",
+  "subcategory": "Jackets",
+  "price_cents": 38900,
+  "stock": 10
+ },
+ {
+  "id": 46,
+  "title": "Alpinestars Jacket Red Black",
+  "description": "Alpinestars riding jacket in red and black.",
+  "category": "gear",
+  "subcategory": "Jackets",
+  "price_cents": 24900,
+  "stock": 10
+ },
+ {
+  "id": 47,
+  "title": "Alpinestars Leather Jacket Stealth Black",
+  "description": "Alpinestars leather riding jacket in all black.",
+  "category": "gear",
+  "subcategory": "Jackets",
+  "price_cents": 36900,
+  "stock": 10
+ },
+ {
+  "id": 48,
+  "title": "Alpinestars Honda Gloves",
+  "description": "Lightweight Alpinestars gloves in Honda colors.",
+  "category": "gear",
+  "subcategory": "Gloves",
+  "price_cents": 4900,
+  "stock": 10
+ },
+ {
+  "id": 49,
+  "title": "Thermal Touchscreen Gloves",
+  "description": "Warm gloves with touchscreen fingertips.",
+  "category": "gear",
+  "subcategory": "Gloves",
+  "price_cents": 3900,
+  "stock": 10
+ },
+ {
+  "id": 50,
+  "title": "Honda Oil Filter",
+  "description": "Honda oil filter.",
+  "category": "parts",
+  "subcategory": "Engine",
+  "price_cents": 1400,
+  "stock": 10
+ },
+ {
+  "id": 51,
+  "title": "Gloss Black Side Panel",
+  "description": "Replacement side fairing panel in gloss black.",
+  "category": "parts",
+  "subcategory": "Bodywork",
+  "price_cents": 8900,
+  "stock": 10
+ },
+ {
+  "id": 52,
+  "title": "Smoked Light Lens Kit",
+  "description": "Smoked lens cover with mounting hardware.",
+  "category": "parts",
+  "subcategory": "Bodywork",
+  "price_cents": 3900,
+  "stock": 10
+ },
+ {
+  "id": 53,
+  "title": "BMW S1000RR Race Livery",
+  "description": "BMW S1000RR in a blue race livery.",
+  "category": "superbikes",
+  "subcategory": "Track Series",
+  "price_cents": 2790000,
+  "stock": 10
+ },
+ {
+  "id": 54,
+  "title": "BMW S1000RR Safety Bike",
+  "description": "BMW S1000RR in blue, white and red.",
+  "category": "superbikes",
+  "subcategory": "Track Series",
+  "price_cents": 2350000,
+  "stock": 10
+ },
+ {
+  "id": 55,
+  "title": "Race Bike Red No. 74",
+  "description": "Red track-prepared race bike.",
+  "category": "superbikes",
+  "subcategory": "Track Series",
+  "price_cents": 2190000,
+  "stock": 10
  }
 ]

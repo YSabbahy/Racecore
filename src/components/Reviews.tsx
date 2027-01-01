@@ -29,9 +29,11 @@ export default function Reviews() {
 
           <div className="flex items-center gap-4 w-fit mx-auto">
             <div
-              className="w-16 h-16 sm:w-20 sm:h-20 bg-cover bg-center rounded-full border-2 border-red"
-              style={{ backgroundImage: `url(${current.avatar})` }}
-            ></div>
+              className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center rounded-full border-2 border-red bg-panel text-white text-lg sm:text-xl font-extrabold"
+              aria-hidden="true"
+            >
+              {current.name.split(" ").map((w) => w[0]).join("")}
+            </div>
             <div className="flex flex-col items-start">
               <h4 className="text-base text-white m-0">{current.name}</h4>
               <p className="text-xs text-text-dim m-0">{current.role}</p>

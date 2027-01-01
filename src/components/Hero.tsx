@@ -40,7 +40,7 @@ export default function Hero() {
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="order-2 min-h-0 w-full shrink object-contain landscape:absolute landscape:right-0 landscape:bottom-0 landscape:h-[min(100%,73.9vw)] landscape:w-auto landscape:max-w-none"
+          className="order-2 min-h-0 w-full shrink object-contain landscape:absolute landscape:right-0 landscape:bottom-0 landscape:h-[min(100%,43vw)] landscape:w-auto landscape:max-w-none"
         />
       </picture>
       <div

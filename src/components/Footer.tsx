@@ -12,12 +12,12 @@ export default function Footer() {
   const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
-      showToast("Enter a valid email to sync");
+      showToast("Enter a valid email");
       return;
     }
     try {
       await api("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });
-      showToast("You're synced in!");
+      showToast("You're subscribed!");
       setEmail("");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Couldn't subscribe, try again");
@@ -28,19 +28,19 @@ export default function Footer() {
     <footer className="bg-[#050505] py-16 sm:py-20 px-5 sm:px-[5%] border-t border-red">
       <section className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6 border-b border-[#1a1a1a] pb-10 mb-12">
         <div className="text-center md:text-left">
-          <h2 className="text-xl sm:text-2xl tracking-[2px]">ENGINEERING UPDATES</h2>
-          <p className="text-text-muted mt-1">Get the latest technical performance data.</p>
+          <h2 className="text-xl sm:text-2xl tracking-[2px]">GET UPDATES</h2>
+          <p className="text-text-muted mt-1">New gear and track day news in your inbox.</p>
         </div>
         <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ENTER YOUR ID..."
+            placeholder="Your email"
             className="bg-panel2 border border-[#333] py-3 px-5 text-white w-full sm:w-[300px] outline-none"
           />
           <button type="submit" className="bg-red text-white border-none py-3 px-8 font-bold cursor-pointer transition-colors hover:bg-red-dark">
-            SYNC
+            Subscribe
           </button>
         </form>
       </section>
