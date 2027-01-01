@@ -1,39 +1,38 @@
 # RaceCore
 
-A fully-wired React storefront demo built with Vite + Tailwind + React Router.
+A motorcycle and race gear store: React storefront with an Express + PostgreSQL API.
 
-## Run it locally
+**Live demo:** https://racecore.vercel.app
+
+## Features
+
+- Product catalog with categories, search and price sorting
+- Product pages, cart and wishlist (saved in the browser)
+- Sign up and sign in with session cookies and hashed passwords
+- Checkout that saves orders in the database, with server-side prices and stock checks
+- Contact form and newsletter sign-up
+- Responsive layout
+
+## Tech stack
+
+React, TypeScript, Tailwind CSS, React Router, Vite, Express, PostgreSQL (Neon), Vitest, Vercel
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build for production:
+The dev server uses the deployed API. To use another one, set `VITE_API_URL`.
+The API lives in [`server/`](server/README.md).
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
 
-## What actually works
+## Demo limits
 
-Every link in the header, footer, mobile menu, and product cards now goes to a real page — nothing is a dead `#` link anymore.
-
-- **Shop** (`/shop`) — full catalog with category, subcategory, search (`?q=`), and price sorting.
-- **Product pages** (`/product/:slug`) — image gallery, quantity picker, add to cart, wishlist toggle, related products.
-- **Cart** (`/cart`) — persists in the browser (localStorage), quantity editing, live totals.
-- **Checkout** (`/checkout`) → **Order Confirmation** — validated form, generates an order ID.
-- **Wishlist** (`/wishlist`) — heart icon on any product saves it here.
-- **Search** — the header search icon opens an overlay that filters the shop.
-- **Account** (`/account`) — demo sign in / sign up, stored on-device (no real backend).
-- **Contact**, **Events** (with working "Register" buttons), **Track Days**, **Warranty**, **Dealers** (searchable), and the footer's info pages (`/info/:slug`) are all real, readable pages.
-- A proper **404 page** for any unknown URL.
-
-## What's still a demo, by nature of not having a backend
-
-- Checkout does not charge a real card — there is no payment processor wired up.
-- The account system stores your name/email in `localStorage` on your device only; it isn't a real user database.
-- Dealer/event data is illustrative placeholder content, not a live feed.
-
-If you want real payments, real auth, or a real inventory database behind this, that needs a backend (e.g. Stripe for payments, a proper auth provider, and a database) — the frontend here is structured so wiring those in is a matter of swapping the demo logic in `src/context/StoreContext.tsx`, `src/pages/Checkout.tsx`, and `src/pages/Account.tsx` for real API calls.
+- No real payments: do not enter a real card number. The card is never sent to the server.
+- Events, track days and dealers use sample data.

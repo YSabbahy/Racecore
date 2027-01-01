@@ -15,9 +15,8 @@ import { dirname, join } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 
-// Update this if the site ever moves off GitHub Pages to a real domain —
-// it also needs to match the Sitemap: line in public/robots.txt.
-const SITE_URL = "https://YSabbahy.github.io/Racecore";
+// The public site address. It needs to match the Sitemap: line in public/robots.txt.
+const SITE_URL = "https://racecore.vercel.app";
 
 const slugify = (s: string) =>
   s

@@ -6,4 +6,4 @@ Disallow: /order-confirmation
 Disallow: /account
 Disallow: /wishlist
 
-Sitemap: https://YSabbahy.github.io/Racecore/sitemap.xml
+Sitemap: https://racecore.vercel.app/sitemap.xml

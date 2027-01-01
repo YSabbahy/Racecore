@@ -3,6 +3,7 @@ import { useState } from "react";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
 import useSEO from "../hooks/useSEO";
+import { api } from "../lib/api";
 
 const EMPTY_FORM = { name: "", email: "", message: "" };
 type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
@@ -16,20 +17,30 @@ export default function Contact() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [sending, setSending] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const next: FormErrors = {};
     if (!form.name.trim()) next.name = "Required";
     if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Enter a valid email";
     if (!form.message.trim()) next.message = "Tell us something";
     setErrors(next);
-    if (Object.keys(next).length) return;
-    setSent(true);
-    showToast("Message sent to the RaceCore pit crew");
-    setForm(EMPTY_FORM);
+    if (sending || Object.keys(next).length) return;
+    setSending(true);
+    setSent(false);
+    try {
+      await api("/api/contact", { method: "POST", body: JSON.stringify(form) });
+      setSent(true);
+      showToast("Message sent to the RaceCore pit crew");
+      setForm(EMPTY_FORM);
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Couldn't send, try again");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -43,7 +54,7 @@ export default function Contact() {
         {sent && (
           <div className="mb-6 bg-panel border border-red text-white text-sm p-4 rounded">
             <i className="fas fa-check-circle text-red mr-2"></i>
-            Thanks — we'll get back to you within 24 hours.
+            Thanks — your message was received.
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -64,9 +75,10 @@ export default function Contact() {
           </div>
           <button
             type="submit"
-            className="py-3 px-8 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
+            disabled={sending}
+            className="disabled:opacity-50 py-3 px-8 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
           >
-            Send Message
+            {sending ? "Sending..." : "Send Message"}
           </button>
         </form>
 

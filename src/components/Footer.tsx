@@ -3,19 +3,25 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { footerColumns } from "../data/siteData";
 import { useStore } from "../context/StoreContext";
+import { api } from "../lib/api";
 
 export default function Footer() {
   const { showToast } = useStore();
   const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
       showToast("Enter a valid email to sync");
       return;
     }
-    showToast("You're synced in. Check your inbox!");
-    setEmail("");
+    try {
+      await api("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });
+      showToast("You're synced in!");
+      setEmail("");
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Couldn't subscribe, try again");
+    }
   };
 
   return (
