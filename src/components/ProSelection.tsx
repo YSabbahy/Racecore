@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { products } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import { useStore } from "../context/StoreContext";
 import { formatPrice } from "../data/products";
 
-const featured = products.slice(6, 10);
-
 export default function ProSelection() {
   const { addToCart } = useStore();
+  const featured = useProducts().filter((p) => p.id >= 7 && p.id <= 10);
 
   return (
     <section className="max-w-[1200px] mx-auto py-16 sm:py-24 px-5 font-poppins">

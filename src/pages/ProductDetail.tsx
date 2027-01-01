@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { getProductBySlug, formatPrice, products } from "../data/products";
+import { formatPrice } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import { useStore } from "../context/StoreContext";
 import ProductCard from "../components/ProductCard";
 import useSEO from "../hooks/useSEO";
@@ -8,7 +9,8 @@ import useSEO from "../hooks/useSEO";
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const product = getProductBySlug(slug);
+  const products = useProducts();
+  const product = products.find((p) => p.slug === slug);
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const [activeImage, setActiveImage] = useState(0);
   const [qty, setQty] = useState(1);

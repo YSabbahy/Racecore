@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
-import { products, formatPrice } from "../data/products";
+import { formatPrice } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import { resolveCartItems, computeCartTotals } from "../lib/cart";
 import useSEO from "../hooks/useSEO";
 
 export default function Cart() {
+  const products = useProducts();
   const { cart, updateQty, removeFromCart } = useStore();
   useSEO({ title: "Your Cart", description: "Review the items in your RaceCore cart." });
 

@@ -3,7 +3,8 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useStore } from "../context/StoreContext";
-import { products, formatPrice } from "../data/products";
+import { formatPrice } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import { resolveCartItems, computeCartTotals } from "../lib/cart";
 import useSEO from "../hooks/useSEO";
 
@@ -11,6 +12,7 @@ const EMPTY_FORM = { name: "", email: "", address: "", city: "", zip: "", card: 
 type FormErrors = Partial<Record<keyof typeof EMPTY_FORM, string>>;
 
 export default function Checkout() {
+  const products = useProducts();
   const { cart, clearCart } = useStore();
   const navigate = useNavigate();
   useSEO({ title: "Checkout", description: "Complete your RaceCore order." });

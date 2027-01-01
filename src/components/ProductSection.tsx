@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { tabMenu } from "../data/siteData";
 import { trendingProducts } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import ProductCard from "./ProductCard";
 
 export default function ProductSection() {
@@ -9,14 +10,17 @@ export default function ProductSection() {
 
   const activeFilter = tabMenu.find((t) => t.num === activeTab)?.filter;
 
+  const products = useProducts();
+
   const filteredProducts = useMemo(() => {
-    if (!activeFilter) return trendingProducts;
-    return trendingProducts.filter((p) => {
+    const trending = products.filter((p) => trendingProducts.some((t) => t.id === p.id));
+    if (!activeFilter) return trending;
+    return trending.filter((p) => {
       if (activeFilter.category) return p.category === activeFilter.category;
       if (activeFilter.subcategory) return p.subcategory === activeFilter.subcategory;
       return true;
     });
-  }, [activeFilter]);
+  }, [activeFilter, products]);
 
   return (
     <section className="bg-bg py-16 sm:py-24 font-poppins">

@@ -2,10 +2,11 @@ import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import ProductCard from "../components/ProductCard";
 import { useStore } from "../context/StoreContext";
-import { products } from "../data/products";
+import { useProducts } from "../hooks/useProducts";
 import useSEO from "../hooks/useSEO";
 
 export default function Wishlist() {
+  const products = useProducts();
   const { wishlist } = useStore();
   const items = products.filter((p) => wishlist.includes(p.id));
   useSEO({ title: "Your Wishlist", description: "Products you've saved on RaceCore." });

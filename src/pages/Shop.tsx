@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
-import { filterAndSortProducts } from "../lib/shop";
+import { useProducts } from "../hooks/useProducts";
 import useSEO from "../hooks/useSEO";
+import { filterAndSortProducts } from "../lib/shop";
 
 const CATEGORIES = [
   { key: "all", label: "All" },
@@ -14,6 +14,7 @@ const CATEGORIES = [
 ];
 
 export default function Shop() {
+  const products = useProducts();
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("category") || "all";
   const sub = searchParams.get("sub") || "";
@@ -33,7 +34,7 @@ export default function Shop() {
 
   const filtered = useMemo(
     () => filterAndSortProducts(products, { category, sub, q, sort }),
-    [category, sub, q, sort]
+    [products, category, sub, q, sort]
   );
 
   const setCategory = (key: string) => {
