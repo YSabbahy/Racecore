@@ -1,8 +1,8 @@
 [
  {
   "id": 1,
-  "title": "Fox Racing V3 Pro Helmet",
-  "description": "Track-engineered full-face helmet with a lightweight composite shell, aggressive venting, and a race-tuned visor system built for maximum airflow at speed.",
+  "title": "Acerbis Adventure Helmet",
+  "description": "Adventure-style full-face helmet with a sun peak and wide visor.",
   "category": "gear",
   "subcategory": "Helmets",
   "price_cents": 49999,
@@ -10,8 +10,8 @@
  },
  {
   "id": 2,
-  "title": "Titanium Dual Exhaust System",
-  "description": "Full titanium dual exhaust system engineered for reduced weight and an aggressive race-tuned exhaust note, with a bolt-on fit for most superbike platforms.",
+  "title": "Akrapovič Titanium Exhaust System",
+  "description": "Akrapovič exhaust system with headers and a single muffler.",
   "category": "parts",
   "subcategory": "Exhaust",
   "price_cents": 124999,
@@ -37,8 +37,8 @@
  },
  {
   "id": 5,
-  "title": "BMW S1000RR M Package",
-  "description": "The flagship BMW S1000RR M Package brings M-spec carbon wheels, winglets, and race electronics straight from the World Superbike paddock.",
+  "title": "BMW RR Track Edition",
+  "description": "BMW RR superbike in a black and yellow finish.",
   "category": "superbikes",
   "subcategory": "Track Series",
   "price_cents": 2499500,
@@ -55,8 +55,8 @@
  },
  {
   "id": 7,
-  "title": "Pro Racing Helmet",
-  "description": "Aerodynamic pro-level helmet shell with multi-density EPS liner for progressive impact absorption on the track.",
+  "title": "AGV K3 SV Tribe 46 Helmet",
+  "description": "AGV full-face helmet with the Tribe 46 graphic.",
   "category": "gear",
   "subcategory": "Helmets",
   "price_cents": 49900,
@@ -64,8 +64,8 @@
  },
  {
   "id": 8,
-  "title": "Carbon Racing Gloves",
-  "description": "Carbon-fiber knuckle protection with pre-curved racing fit and goat-leather palms for maximum bar feel.",
+  "title": "PRO-BIKER Knuckle Racing Gloves",
+  "description": "Riding gloves with hard knuckle protection.",
   "category": "gear",
   "subcategory": "Gloves",
   "price_cents": 12900,
@@ -73,7 +73,7 @@
  },
  {
   "id": 9,
-  "title": "Professional Racing Suit",
+  "title": "Alpinestars Leather Racing Suit",
   "description": "Full-grain leather race suit with external stretch panels for a competition-level fit and abrasion resistance.",
   "category": "gear",
   "subcategory": "Racing Suits",
@@ -82,8 +82,8 @@
  },
  {
   "id": 10,
-  "title": "Adventure Gear Bag",
-  "description": "Weatherproof gear bag built to strap to any tail section, with dedicated compartments for helmets, boots, and tools.",
+  "title": "LED Knight Backpack",
+  "description": "Hard-shell rider backpack with an LED eye display.",
   "category": "gear",
   "subcategory": "Accessories",
   "price_cents": 8900,
@@ -100,11 +100,263 @@
  },
  {
   "id": 12,
-  "title": "RaceCore Track Jacket",
-  "description": "A lightweight paddock jacket with removable thermal liner, built for pit lane mornings and post-session cooldowns.",
+  "title": "Alpinestars Track Jacket",
+  "description": "Alpinestars riding jacket in black with orange accents.",
   "category": "gear",
   "subcategory": "Jackets",
   "price_cents": 21900,
+  "stock": 10
+ },
+ {
+  "id": 13,
+  "title": "AGV K1 Helmet Black",
+  "description": "AGV full-face helmet in gloss black.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 38899,
+  "stock": 10
+ },
+ {
+  "id": 14,
+  "title": "Bell Modular Helmet",
+  "description": "Bell modular helmet in grey with a flip-up chin bar.",
+  "category": "gear",
+  "subcategory": "Helmets",
+  "price_cents": 29899,
+  "stock": 10
+ },
+ {
+  "id": 15,
+  "title": "Textile Riding Gloves",
+  "description": "Riding gloves with knuckle protection.",
+  "category": "gear",
+  "subcategory": "Gloves",
+  "price_cents": 9899,
+  "stock": 10
+ },
+ {
+  "id": 16,
+  "title": "Touchscreen Winter Gloves",
+  "description": "Slim winter gloves for cold-weather riding.",
+  "category": "gear",
+  "subcategory": "Gloves",
+  "price_cents": 7899,
+  "stock": 10
+ },
+ {
+  "id": 17,
+  "title": "Alpinestars Riding Boots",
+  "description": "Alpinestars riding boots in black.",
+  "category": "gear",
+  "subcategory": "Boots",
+  "price_cents": 18899,
+  "stock": 10
+ },
+ {
+  "id": 18,
+  "title": "RaceCore Paddock Sneakers",
+  "description": "RaceCore paddock sneakers: riding footwear with ankle support and a grippy sole.",
+  "category": "gear",
+  "subcategory": "Boots",
+  "price_cents": 13899,
+  "stock": 10
+ },
+ {
+  "id": 19,
+  "title": "Alpinestars Mesh Jacket",
+  "description": "Alpinestars mesh riding jacket in black and red.",
+  "category": "gear",
+  "subcategory": "Jackets",
+  "price_cents": 17899,
+  "stock": 10
+ },
+ {
+  "id": 20,
+  "title": "Alpinestars T-SP-1 Waterproof Jacket",
+  "description": "Alpinestars waterproof riding jacket.",
+  "category": "gear",
+  "subcategory": "Jackets",
+  "price_cents": 28899,
+  "stock": 10
+ },
+ {
+  "id": 21,
+  "title": "RaceCore Two-Piece Sport Suit",
+  "description": "RaceCore two-piece sport suit: suit cut for a tucked riding position.",
+  "category": "gear",
+  "subcategory": "Racing Suits",
+  "price_cents": 74899,
+  "stock": 10
+ },
+ {
+  "id": 22,
+  "title": "RaceCore Rain Over-Suit",
+  "description": "RaceCore rain over-suit: suit cut for a tucked riding position.",
+  "category": "gear",
+  "subcategory": "Racing Suits",
+  "price_cents": 11899,
+  "stock": 10
+ },
+ {
+  "id": 23,
+  "title": "RaceCore Back Protector Insert",
+  "description": "RaceCore back protector insert: rider accessory built for daily and track use.",
+  "category": "gear",
+  "subcategory": "Accessories",
+  "price_cents": 6899,
+  "stock": 10
+ },
+ {
+  "id": 24,
+  "title": "RaceCore Tank Bag 15L",
+  "description": "RaceCore tank bag 15l: rider accessory built for daily and track use.",
+  "category": "gear",
+  "subcategory": "Accessories",
+  "price_cents": 9499,
+  "stock": 10
+ },
+ {
+  "id": 25,
+  "title": "RaceCore Waterproof Tail Pack",
+  "description": "RaceCore waterproof tail pack: rider accessory built for daily and track use.",
+  "category": "gear",
+  "subcategory": "Accessories",
+  "price_cents": 8499,
+  "stock": 10
+ },
+ {
+  "id": 26,
+  "title": "RaceCore Base Layer Set",
+  "description": "RaceCore base layer set: rider accessory built for daily and track use.",
+  "category": "gear",
+  "subcategory": "Accessories",
+  "price_cents": 5899,
+  "stock": 10
+ },
+ {
+  "id": 27,
+  "title": "RaceCore Slip-On Carbon Muffler",
+  "description": "RaceCore slip-on carbon muffler: exhaust upgrade that saves weight.",
+  "category": "parts",
+  "subcategory": "Exhaust",
+  "price_cents": 54899,
+  "stock": 10
+ },
+ {
+  "id": 28,
+  "title": "RaceCore Stainless Header Kit",
+  "description": "RaceCore stainless header kit: exhaust upgrade that saves weight.",
+  "category": "parts",
+  "subcategory": "Exhaust",
+  "price_cents": 42899,
+  "stock": 10
+ },
+ {
+  "id": 29,
+  "title": "RaceCore Sintered Brake Pads",
+  "description": "RaceCore sintered brake pads: braking upgrade for consistent lever feel.",
+  "category": "parts",
+  "subcategory": "Brakes",
+  "price_cents": 5899,
+  "stock": 10
+ },
+ {
+  "id": 30,
+  "title": "RaceCore Floating Brake Disc",
+  "description": "RaceCore floating brake disc: braking upgrade for consistent lever feel.",
+  "category": "parts",
+  "subcategory": "Brakes",
+  "price_cents": 24899,
+  "stock": 10
+ },
+ {
+  "id": 31,
+  "title": "RaceCore Braided Brake Lines",
+  "description": "RaceCore braided brake lines: braking upgrade for consistent lever feel.",
+  "category": "parts",
+  "subcategory": "Brakes",
+  "price_cents": 8899,
+  "stock": 10
+ },
+ {
+  "id": 32,
+  "title": "RaceCore Adjustable Rear Shock",
+  "description": "RaceCore adjustable rear shock: chassis upgrade for stability at speed.",
+  "category": "parts",
+  "subcategory": "Suspension",
+  "price_cents": 69899,
+  "stock": 10
+ },
+ {
+  "id": 33,
+  "title": "RaceCore Steering Damper",
+  "description": "RaceCore steering damper: chassis upgrade for stability at speed.",
+  "category": "parts",
+  "subcategory": "Suspension",
+  "price_cents": 31899,
+  "stock": 10
+ },
+ {
+  "id": 34,
+  "title": "RaceCore Adjustable Rearsets",
+  "description": "RaceCore adjustable rearsets: adjustable control to fit your riding position.",
+  "category": "parts",
+  "subcategory": "Controls",
+  "price_cents": 35899,
+  "stock": 10
+ },
+ {
+  "id": 35,
+  "title": "RaceCore Folding Lever Pair",
+  "description": "RaceCore folding lever pair: adjustable control to fit your riding position.",
+  "category": "parts",
+  "subcategory": "Controls",
+  "price_cents": 11899,
+  "stock": 10
+ },
+ {
+  "id": 36,
+  "title": "RaceCore High-Flow Air Filter",
+  "description": "RaceCore high-flow air filter: service part that supports engine breathing.",
+  "category": "parts",
+  "subcategory": "Engine",
+  "price_cents": 7499,
+  "stock": 10
+ },
+ {
+  "id": 37,
+  "title": "RaceCore Lightweight Chain Kit",
+  "description": "RaceCore lightweight chain kit: drive kit with reduced rotating mass.",
+  "category": "parts",
+  "subcategory": "Drivetrain",
+  "price_cents": 18899,
+  "stock": 10
+ },
+ {
+  "id": 38,
+  "title": "RaceCore Double-Bubble Windscreen",
+  "description": "RaceCore double-bubble windscreen: screen shaped to cut wind pressure.",
+  "category": "parts",
+  "subcategory": "Bodywork",
+  "price_cents": 10899,
+  "stock": 10
+ },
+ {
+  "id": 39,
+  "title": "RaceCore Frame Slider Set",
+  "description": "RaceCore frame slider set: crash protection for frame and engine.",
+  "category": "parts",
+  "subcategory": "Protection",
+  "price_cents": 8899,
+  "stock": 10
+ },
+ {
+  "id": 40,
+  "title": "RaceCore Paddock Stand Pair",
+  "description": "RaceCore paddock stand pair: stable stands for maintenance and tire warmers.",
+  "category": "parts",
+  "subcategory": "Workshop",
+  "price_cents": 15899,
   "stock": 10
  }
 ]

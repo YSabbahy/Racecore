@@ -28,13 +28,15 @@ function getProductRoutes() {
   const source = readFileSync(join(root, "src/data/products.ts"), "utf-8");
   const productBlocks = source.split(/\{\s*\n\s*id:/).slice(1);
 
-  return productBlocks.map((block) => {
+  const added = [...source.matchAll(/added\((\d+), "([^"]+)"/g)].map((m) => `product/${slugify(m[2])}-${m[1]}`);
+
+  return added.concat(productBlocks.map((block) => {
     const idMatch = block.match(/^\s*(\d+),/);
     const titleMatch = block.match(/title:\s*"([^"]+)"/);
     const id = idMatch![1];
     const title = titleMatch![1];
     return `product/${slugify(title)}-${id}`;
-  });
+  }));
 }
 
 const staticRoutes = [

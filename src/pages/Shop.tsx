@@ -37,11 +37,20 @@ export default function Shop() {
     [products, category, sub, q, sort]
   );
 
+  // Kept in the URL so "back" from a product restores the same list.
+  const shown = Number(searchParams.get("show")) || 12;
+  const loadMore = () => {
+    const next = new URLSearchParams(searchParams);
+    next.set("show", String(shown + 12));
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  };
+
   const setCategory = (key: string) => {
     const next = new URLSearchParams(searchParams);
     if (key === "all") next.delete("category");
     else next.set("category", key);
     next.delete("sub");
+    next.delete("show");
     setSearchParams(next);
   };
 
@@ -60,6 +69,7 @@ export default function Shop() {
               <button
                 key={c.key}
                 onClick={() => setCategory(c.key)}
+                aria-pressed={category === c.key}
                 className={`px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wide border transition-colors ${
                   category === c.key
                     ? "bg-red border-red text-white"
@@ -88,6 +98,7 @@ export default function Shop() {
           </div>
 
           <select
+            aria-label="Sort products"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             className="bg-panel border border-line text-text-muted text-sm px-4 py-2 outline-none"
@@ -98,17 +109,32 @@ export default function Shop() {
           </select>
         </div>
 
+        <p className="text-text-muted text-sm mb-4" aria-live="polite">
+          Showing {Math.min(shown, filtered.length)} of {filtered.length} products
+        </p>
+
         {filtered.length ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-[30px]">
-            {filtered.map((product) => (
+            {filtered.slice(0, shown).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : (
           <div className="text-center py-20">
+            <button type="button" onClick={() => setSearchParams({})} className="order-last mb-6 px-5 py-2 border border-red text-red font-bold">
+              Clear all filters
+            </button>
             <p className="text-text-muted text-lg">
               No products match your filters yet.
             </p>
+          </div>
+        )}
+
+        {shown < filtered.length && (
+          <div className="text-center mt-10">
+            <button type="button" onClick={loadMore} className="px-8 py-3 border border-red text-white font-bold uppercase tracking-wide hover:bg-red transition-colors">
+              Load more products
+            </button>
           </div>
         )}
       </div>
