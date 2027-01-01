@@ -4,7 +4,10 @@ import { defineConfig } from 'vitest/config'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/Racecore/',
+  // Vercel serves the site from "/" and proxies /api (see vercel.json), so API
+  // calls are same-origin there. GitHub Pages keeps the sub-path and full API URL.
+  base: process.env.VERCEL ? '/' : '/Racecore/',
+  define: process.env.VERCEL ? { 'import.meta.env.VITE_API_URL': '""' } : {},
   build: {
     rollupOptions: {
       output: {
