@@ -121,12 +121,12 @@ export default function Shop() {
           </div>
         ) : (
           <div className="text-center py-20">
-            <button type="button" onClick={() => setSearchParams({})} className="order-last mb-6 px-5 py-2 border border-red text-red font-bold">
-              Clear all filters
-            </button>
-            <p className="text-text-muted text-lg">
+            <p className="text-text-muted text-lg mb-6">
               No products match your filters yet.
             </p>
+            <button type="button" onClick={() => setSearchParams({})} className="px-5 py-2 border border-red text-red font-bold rounded hover:bg-red hover:text-white transition-colors">
+              Clear all filters
+            </button>
           </div>
         )}
 

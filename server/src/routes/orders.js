@@ -13,9 +13,19 @@ const schema = z.strictObject({
   shipping: z.strictObject({ name: text(100), email, address: text(200), city: text(100), zip: text(20) }),
 });
 
-const SELECT = `SELECT o.id, o.user_id, o.shipping, o.subtotal_cents::int, o.shipping_cents, o.total_cents::int, o.created_at,
+const statusSchema = z.strictObject({
+  status: z.enum(['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']),
+});
+
+const SELECT = `SELECT o.id, o.user_id, o.shipping, o.subtotal_cents, o.shipping_cents, o.total_cents, o.status, o.created_at,
   (SELECT json_agg(json_build_object('product_id', i.product_id, 'title', i.title, 'price_cents', i.price_cents, 'qty', i.qty)
    ORDER BY i.product_id) FROM order_items i WHERE i.order_id = o.id) AS items FROM orders o`;
+
+const formatOrder = (row) => row && ({
+  ...row,
+  subtotal_cents: Number(row.subtotal_cents),
+  total_cents: Number(row.total_cents),
+});
 
 export function orderRoutes(pool) {
   const router = Router();
@@ -26,7 +36,11 @@ export function orderRoutes(pool) {
     const body = parse(schema, req.body);
     // Merge repeated products and sort them: a fixed lock order prevents deadlocks.
     const quantities = new Map();
-    for (const item of body.items) quantities.set(item.id, (quantities.get(item.id) ?? 0) + item.qty);
+    for (const item of body.items) {
+      const totalQty = (quantities.get(item.id) ?? 0) + item.qty;
+      if (totalQty > 20) throw new HttpError(400, `items: Maximum quantity per product is 20 (product ${item.id})`);
+      quantities.set(item.id, totalQty);
+    }
     const items = [...quantities].sort((a, b) => a[0] - b[0]);
     const hash = sha256(JSON.stringify([items, body.shipping]));
 
@@ -62,7 +76,7 @@ export function orderRoutes(pool) {
     });
 
     const { rows } = await pool.query(`${SELECT} WHERE o.id = $1`, [result.orderId]);
-    res.status(result.status).json({ order: rows[0] });
+    res.status(result.status).json({ order: formatOrder(rows[0]) });
   });
 
   router.get('/', async (req, res) => {
@@ -70,14 +84,24 @@ export function orderRoutes(pool) {
     const { rows } = await pool.query(
       `${SELECT} WHERE $1 OR o.user_id = $2 ORDER BY o.id DESC LIMIT 50 OFFSET $3`,
       [req.user.role === 'admin', req.user.id, (page - 1) * 50]);
-    res.json({ orders: rows });
+    res.json({ orders: rows.map(formatOrder), page, hasMore: rows.length === 50 });
   });
 
   router.get('/:id', async (req, res) => {
     const { rows } = await pool.query(`${SELECT} WHERE o.id = $1 AND ($2 OR o.user_id = $3)`,
       [parse(id, req.params.id), req.user.role === 'admin', req.user.id]);
     if (!rows[0]) throw new HttpError(404, 'Order not found');
-    res.json({ order: rows[0] });
+    res.json({ order: formatOrder(rows[0]) });
+  });
+
+  router.patch('/:id/status', async (req, res) => {
+    if (req.user.role !== 'admin') throw new HttpError(403, 'Admin only');
+    const orderId = parse(id, req.params.id);
+    const { status } = parse(statusSchema, req.body);
+    const updated = await pool.query('UPDATE orders SET status = $2 WHERE id = $1 RETURNING id', [orderId, status]);
+    if (!updated.rows[0]) throw new HttpError(404, 'Order not found');
+    const { rows } = await pool.query(`${SELECT} WHERE o.id = $1`, [orderId]);
+    res.json({ order: formatOrder(rows[0]) });
   });
   return router;
 }

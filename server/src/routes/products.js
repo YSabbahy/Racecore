@@ -24,7 +24,35 @@ export function productRoutes(pool) {
   };
 
   router.get('/', async (req, res) => {
-    const { rows } = await pool.query(`SELECT ${COLUMNS} FROM products WHERE NOT deleted ORDER BY id`);
+    const conditions = ['NOT deleted'];
+    const params = [];
+    const { category, sub, q, limit, offset } = req.query;
+
+    if (category && ['gear', 'parts', 'superbikes'].includes(String(category))) {
+      params.push(String(category));
+      conditions.push(`category = $${params.length}`);
+    }
+    if (sub && String(sub).trim()) {
+      params.push(String(sub).trim());
+      conditions.push(`subcategory = $${params.length}`);
+    }
+    if (q && String(q).trim()) {
+      params.push(`%${String(q).trim()}%`);
+      conditions.push(`(title ILIKE $${params.length} OR description ILIKE $${params.length} OR subcategory ILIKE $${params.length})`);
+    }
+
+    let pagination = '';
+    if (limit !== undefined) {
+      const lim = parse(z.coerce.number().int().min(1).max(200), limit);
+      const off = offset !== undefined ? parse(z.coerce.number().int().min(0).max(100000), offset) : 0;
+      params.push(lim, off);
+      pagination = ` LIMIT $${params.length - 1} OFFSET $${params.length}`;
+    }
+
+    const { rows } = await pool.query(
+      `SELECT ${COLUMNS} FROM products WHERE ${conditions.join(' AND ')} ORDER BY id${pagination}`,
+      params
+    );
     res.json({ products: rows });
   });
 

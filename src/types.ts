@@ -12,6 +12,9 @@ export interface Product {
   subcategory: string;
   rating: number;
   description: string;
+  stock?: number;
+  trackApproved?: boolean;
+  hasPhoto?: boolean;
 }
 
 export interface CartItem {

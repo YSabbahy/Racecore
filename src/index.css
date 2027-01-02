@@ -257,8 +257,7 @@ body {
   width: 100%;
 }
 .product-card:hover .product-img {
-  transform: scale(1.03);
-  opacity: 0.8;
+  transform: scale(1.05);
 }
 
 /* Icon overlay (cart / wishlist / quick view): only devices with a real

@@ -33,8 +33,10 @@ export default function Header() {
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return;
     setIsSearchOpen(false);
-    navigate(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
+    navigate(`/shop?q=${encodeURIComponent(trimmed)}`);
     setSearchQuery("");
   };
 
@@ -63,12 +65,13 @@ export default function Header() {
               </a>
             </span>
             <div className="flex items-center gap-3 ml-2 pl-4 border-l border-[#242424]">
-              {socialLinks.map((s, i) => (
+              {socialLinks.map((s) => (
                 <a
-                  key={i}
+                  key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={s.label}
                   className="top-social-link inline-flex items-center justify-center text-text-muted hover:text-text transition-colors"
                 >
                   <i className={s.icon}></i>
@@ -128,10 +131,10 @@ export default function Header() {
             >
               <i className="fas fa-search"></i>
             </button>
-            <Link to="/account" className="inline-block sm:inline-block text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
+            <Link to="/account" aria-label="Account" className="inline-block text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
               <i className="far fa-user"></i>
             </Link>
-            <Link to="/wishlist" className="relative text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
+            <Link to="/wishlist" aria-label="Wishlist" className="relative text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
               <i className="far fa-heart"></i>
               {wishlist.length > 0 && (
                 <span className="absolute -top-2 -right-2.5 bg-red text-white text-[10px] w-4 h-4 rounded-full flex justify-center items-center font-bold">
@@ -139,7 +142,7 @@ export default function Header() {
                 </span>
               )}
             </Link>
-            <Link to="/cart" className="relative text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
+            <Link to="/cart" aria-label="Shopping cart" className="relative text-text-muted text-lg hover:text-red hover:-translate-y-0.5 transition-all">
               <i className="fas fa-shopping-cart"></i>
               {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2.5 bg-red text-white text-[10px] w-4 h-4 rounded-full flex justify-center items-center font-bold">

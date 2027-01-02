@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS orders (
   subtotal_cents BIGINT NOT NULL DEFAULT 0,
   shipping_cents INT NOT NULL DEFAULT 0,
   total_cents BIGINT NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'confirmed' CHECK (status IN ('pending','confirmed','shipped','delivered','cancelled')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (user_id, idempotency_key)
 );
@@ -56,3 +57,12 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   hits INT NOT NULL,
   reset_at TIMESTAMPTZ NOT NULL
 );
+
+-- Safe migrations for existing databases
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'confirmed';
+
+-- Indexes for common lookups and cleanup
+CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions (user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions (expires_at);
+CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders (user_id);
+CREATE INDEX IF NOT EXISTS idx_rate_limits_reset_at ON rate_limits (reset_at);

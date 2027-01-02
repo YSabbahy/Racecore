@@ -21,6 +21,7 @@ const TrackDays = lazy(() => import("./pages/TrackDays"));
 const Warranty = lazy(() => import("./pages/Warranty"));
 const Dealers = lazy(() => import("./pages/Dealers"));
 const Account = lazy(() => import("./pages/Account"));
+const Admin = lazy(() => import("./pages/Admin"));
 const Info = lazy(() => import("./pages/Info"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -54,6 +55,7 @@ function App() {
           <Route path="warranty" element={<Warranty />} />
           <Route path="dealers" element={<Dealers />} />
           <Route path="account" element={<Account />} />
+          <Route path="admin" element={<Admin />} />
           <Route path="info/:slug" element={<Info />} />
           <Route path="*" element={<NotFound />} />
         </Route>

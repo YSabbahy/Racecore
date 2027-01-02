@@ -20,8 +20,10 @@ export const navLinks: NavLink[] = [
     dropdown: [
       { label: "Helmets", href: "/shop?category=gear&sub=Helmets" },
       { label: "Racing Suits", href: "/shop?category=gear&sub=Racing Suits" },
+      { label: "Jackets", href: "/shop?category=gear&sub=Jackets" },
       { label: "Gloves", href: "/shop?category=gear&sub=Gloves" },
       { label: "Boots", href: "/shop?category=gear&sub=Boots" },
+      { label: "Accessories", href: "/shop?category=gear&sub=Accessories" },
     ],
   },
   { label: "Build Your Kit", href: "/kit" },
@@ -36,10 +38,10 @@ export const utilityLinks = [
 ];
 
 export const socialLinks = [
-  { icon: "fab fa-facebook-f", href: "https://facebook.com" },
-  { icon: "fab fa-instagram", href: "https://instagram.com" },
-  { icon: "fab fa-linkedin-in", href: "https://linkedin.com" },
-  { icon: "fab fa-youtube", href: "https://youtube.com" },
+  { label: "Facebook", icon: "fab fa-facebook-f", href: "https://facebook.com" },
+  { label: "Instagram", icon: "fab fa-instagram", href: "https://instagram.com" },
+  { label: "LinkedIn", icon: "fab fa-linkedin-in", href: "https://linkedin.com" },
+  { label: "YouTube", icon: "fab fa-youtube", href: "https://youtube.com" },
 ];
 
 export const tabMenu: {

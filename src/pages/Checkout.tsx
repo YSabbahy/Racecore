@@ -110,38 +110,38 @@ export default function Checkout() {
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="checkout-name" className="block text-text-muted text-xs uppercase mb-2">Full Name</label>
-              <input id="checkout-name" name="name" value={form.name} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+              <input id="checkout-name" name="name" autoComplete="name" value={form.name} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
               {errors.name && <p className="text-red text-xs mt-1">{errors.name}</p>}
             </div>
             <div>
               <label htmlFor="checkout-email" className="block text-text-muted text-xs uppercase mb-2">Email</label>
-              <input id="checkout-email" name="email" value={form.email} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+              <input id="checkout-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
               {errors.email && <p className="text-red text-xs mt-1">{errors.email}</p>}
             </div>
           </div>
 
           <div>
             <label htmlFor="checkout-address" className="block text-text-muted text-xs uppercase mb-2">Address</label>
-            <input id="checkout-address" name="address" value={form.address} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            <input id="checkout-address" name="address" autoComplete="street-address" value={form.address} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
             {errors.address && <p className="text-red text-xs mt-1">{errors.address}</p>}
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="checkout-city" className="block text-text-muted text-xs uppercase mb-2">City</label>
-              <input id="checkout-city" name="city" value={form.city} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+              <input id="checkout-city" name="city" autoComplete="address-level2" value={form.city} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
               {errors.city && <p className="text-red text-xs mt-1">{errors.city}</p>}
             </div>
             <div>
               <label htmlFor="checkout-zip" className="block text-text-muted text-xs uppercase mb-2">Postal Code</label>
-              <input id="checkout-zip" name="zip" value={form.zip} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+              <input id="checkout-zip" name="zip" autoComplete="postal-code" inputMode="numeric" value={form.zip} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
               {errors.zip && <p className="text-red text-xs mt-1">{errors.zip}</p>}
             </div>
           </div>
 
           <div>
             <label htmlFor="checkout-card" className="block text-text-muted text-xs uppercase mb-2">Card Number</label>
-            <input id="checkout-card" name="card" value={form.card} onChange={handleChange} placeholder="4242 4242 4242 4242" className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            <input id="checkout-card" name="card" autoComplete="cc-number" inputMode="numeric" value={form.card} onChange={handleChange} placeholder="4242 4242 4242 4242" className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
             {errors.card && <p className="text-red text-xs mt-1">{errors.card}</p>}
             <p className="text-text-dim text-xs mt-2">This is a demo store — no real payment is processed.</p>
           </div>

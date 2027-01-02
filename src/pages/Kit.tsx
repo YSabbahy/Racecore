@@ -14,7 +14,7 @@ const names: Record<string, string> = {
 export default function Kit() {
   useSEO({ title: "Build Your Kit", description: "Pick your riding style and budget, get a full gear kit." });
   const products = useProducts();
-  const { addToCart } = useStore();
+  const { addManyToCart } = useStore();
   const [style, setStyle] = useState<Style>("track");
   const [budget, setBudget] = useState(2000);
   const [swaps, setSwaps] = useState<Record<string, number>>({});
@@ -24,11 +24,12 @@ export default function Kit() {
     (p) => products.find((x) => x.id === swaps[p.subcategory]) ?? p
   );
   const total = items.reduce((sum, p) => sum + p.price, 0);
-  const saved = items.reduce((sum, p) => sum + (p.oldPrice ?? p.price) - p.price, 0);
+  const saved = items.reduce((sum, p) => sum + Math.max(0, (p.oldPrice ?? p.price) - p.price), 0);
   const left = budget - total;
 
   const swap = (part: string, currentId: number) => {
     const options = optionsFor(products, style, part);
+    if (options.length < 2) return;
     const next = options[(options.findIndex((p) => p.id === currentId) + 1) % options.length];
     setSwaps((s) => ({ ...s, [part]: next.id }));
   };
@@ -61,52 +62,63 @@ export default function Kit() {
         </label>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
-        <ul className={`grid grid-cols-2 gap-4 ${items.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
-          {items.map((p) => (
-            <li key={p.subcategory} className="flex flex-col bg-panel border border-line rounded-lg p-3">
-              <h2 className="text-white text-sm font-bold mb-2">{names[p.subcategory]}</h2>
-              <Link to={`/product/${p.slug}`} className="block">
-                <img src={p.image} alt={p.title} className="w-full aspect-square object-cover rounded" />
-                <p className="text-text-muted text-xs sm:text-sm mt-3 min-h-[2.8em]">{p.title}</p>
-              </Link>
-              <p className="text-red font-black my-2">{formatPrice(p.price)}</p>
-              {optionsFor(products, style, p.subcategory).length > 1 && (
-                <button type="button" onClick={() => swap(p.subcategory, p.id)}
-                  aria-label={`Change ${names[p.subcategory]}`}
-                  className="mt-auto py-2 text-xs font-bold text-white border border-line rounded hover:border-red">
-                  Change
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        <aside className="bg-panel border border-line border-t-4 border-t-red rounded-lg p-6 lg:sticky lg:top-28">
-          <h2 className="text-white text-lg font-black uppercase mb-4">Your kit</h2>
-          <ul className="space-y-2 text-sm border-b border-line pb-4">
+      {items.length ? (
+        <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
+          <ul className={`grid grid-cols-2 gap-4 ${items.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {items.map((p) => (
-              <li key={p.subcategory} className="flex justify-between text-text-muted">
-                <span>{names[p.subcategory]}</span><span>{formatPrice(p.price)}</span>
+              <li key={p.subcategory} className="flex flex-col bg-panel border border-line rounded-lg p-3 hover:border-red transition-colors">
+                <h2 className="text-white text-sm font-bold mb-2">{names[p.subcategory]}</h2>
+                <Link to={`/product/${p.slug}`} className="block">
+                  <div className="w-full aspect-square bg-[#181a1f] rounded overflow-hidden">
+                    <img src={p.image} alt={p.title} className="w-full h-full object-contain" />
+                  </div>
+                  <p className="text-text-muted text-xs sm:text-sm mt-3 line-clamp-2 min-h-[2.8em]">{p.title}</p>
+                </Link>
+                <div className="flex items-center gap-2 my-2">
+                  <p className="text-red font-black">{formatPrice(p.price)}</p>
+                  {p.oldPrice && p.oldPrice > p.price && (
+                    <span className="text-text-dim line-through text-xs">{formatPrice(p.oldPrice)}</span>
+                  )}
+                </div>
+                {optionsFor(products, style, p.subcategory).length > 1 && (
+                  <button type="button" onClick={() => swap(p.subcategory, p.id)}
+                    aria-label={`Change ${names[p.subcategory]}`}
+                    className="mt-auto py-2 text-xs font-bold text-white border border-line rounded hover:border-red transition-colors">
+                    Change
+                  </button>
+                )}
               </li>
             ))}
           </ul>
-          <p className="flex justify-between text-white text-xl font-black mt-4">
-            <span>Total</span><span>{formatPrice(total)}</span>
-          </p>
-          {saved > 0 && <p className="text-text-dim text-xs mt-1">You save {formatPrice(saved)}</p>}
-          <div className="h-1.5 bg-line rounded mt-4 overflow-hidden">
-            <div className="h-full bg-red transition-all" style={{ width: `${Math.min(100, (total / budget) * 100)}%` }} />
-          </div>
-          <p role="status" className={`text-sm mt-2 ${left < 0 ? "text-red font-bold" : "text-text-muted"}`}>
-            {left < 0 ? `${formatPrice(-left)} over budget` : `${formatPrice(left)} left in budget`}
-          </p>
-          <button type="button" onClick={() => items.forEach((p) => addToCart(p))}
-            className="w-full mt-5 py-3.5 text-sm font-bold uppercase text-white bg-red rounded hover:bg-red-dark">
-            Add kit to cart
-          </button>
-        </aside>
-      </div>
+
+          <aside className="bg-panel border border-line border-t-4 border-t-red rounded-lg p-6 lg:sticky lg:top-28">
+            <h2 className="text-white text-lg font-black uppercase mb-4">Your kit</h2>
+            <ul className="space-y-2 text-sm border-b border-line pb-4">
+              {items.map((p) => (
+                <li key={p.subcategory} className="flex justify-between text-text-muted">
+                  <span>{names[p.subcategory]}</span><span>{formatPrice(p.price)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="flex justify-between text-white text-xl font-black mt-4">
+              <span>Total</span><span>{formatPrice(total)}</span>
+            </p>
+            {saved > 0 && <p className="text-text-dim text-xs mt-1">You save {formatPrice(saved)}</p>}
+            <div className="h-1.5 bg-line rounded mt-4 overflow-hidden">
+              <div className="h-full bg-red transition-all" style={{ width: `${Math.min(100, (total / budget) * 100)}%` }} />
+            </div>
+            <p role="status" className={`text-sm mt-2 ${left < 0 ? "text-red font-bold" : "text-text-muted"}`}>
+              {left < 0 ? `${formatPrice(-left)} over budget` : `${formatPrice(left)} left in budget`}
+            </p>
+            <button type="button" onClick={() => addManyToCart(items)}
+              className="w-full mt-5 py-3.5 text-sm font-bold uppercase text-white bg-red rounded hover:bg-red-dark transition-colors">
+              Add kit to cart
+            </button>
+          </aside>
+        </div>
+      ) : (
+        <p className="text-center text-text-muted py-16">No in-stock gear available for this style right now.</p>
+      )}
     </div>
   );
 }

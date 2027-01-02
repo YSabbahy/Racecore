@@ -17,41 +17,66 @@ export default function ProSelection() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-[25px]">
-        {featured.map((item) => (
-          <div
-            key={item.id}
-            className="slider-card bg-panel border border-line rounded-lg overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-2.5 hover:border-red"
-          >
-            <Link to={`/product/${item.slug}`} className="relative w-full overflow-hidden aspect-square bg-panel2 block">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 object-cover w-full h-full slider-img-main"
-              />
-              <img
-                src={item.images[1] || item.image}
-                alt={`${item.title} detail`}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 object-cover w-full h-full slider-img-hover"
-              />
-            </Link>
-            <div className="p-3 text-center sm:p-5 bg-panel">
-              <Link to={`/product/${item.slug}`} className="block mb-2 text-xs text-white uppercase sm:text-base hover:text-red transition-colors">
-                {item.title}
+        {featured.map((item) => {
+          const hasHoverImage = item.images.length > 1;
+          const outOfStock = item.stock === 0;
+          const discount =
+            item.oldPrice && item.oldPrice > item.price
+              ? Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100)
+              : 0;
+          return (
+            <div
+              key={item.id}
+              className="slider-card bg-panel border border-line rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-red"
+            >
+              <Link to={`/product/${item.slug}`} className="relative w-full overflow-hidden aspect-square bg-[#181a1f] block">
+                {outOfStock ? (
+                  <span className="absolute bottom-2.5 left-2.5 z-[4] bg-[#1a1a1a]/90 border border-line text-text-muted text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded">
+                    Out of Stock
+                  </span>
+                ) : discount > 0 ? (
+                  <span className="absolute bottom-2.5 left-2.5 z-[4] bg-red text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2 py-0.5 rounded">
+                    -{discount}%
+                  </span>
+                ) : null}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 object-contain w-full h-full ${hasHoverImage ? "slider-img-main" : "transition-transform duration-500 hover:scale-105"}`}
+                />
+                {hasHoverImage && (
+                  <img
+                    src={item.images[1]}
+                    alt={`${item.title} detail`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 object-contain w-full h-full slider-img-hover"
+                  />
+                )}
               </Link>
-              <p className="mb-3 text-sm font-extrabold text-red sm:text-lg">{formatPrice(item.price)}</p>
-              <button
-                onClick={() => addToCart(item)}
-                className="bg-transparent text-white border border-[#333] py-1.5 sm:py-2 px-4 sm:px-6 cursor-pointer text-[11px] sm:text-xs transition-colors hover:bg-red hover:border-red"
-              >
-                Shop Now
-              </button>
+              <div className="p-3 text-center sm:p-5 bg-panel flex-1 flex flex-col">
+                <Link to={`/product/${item.slug}`} className="block mb-2 text-xs font-bold text-white uppercase sm:text-sm line-clamp-2 min-h-[2.8em] hover:text-red transition-colors">
+                  {item.title}
+                </Link>
+                <div className="flex items-center justify-center gap-2 mb-3">
+                  <p className="text-sm font-extrabold text-red sm:text-lg">{formatPrice(item.price)}</p>
+                  {item.oldPrice && item.oldPrice > item.price && (
+                    <span className="text-text-dim line-through text-xs">{formatPrice(item.oldPrice)}</span>
+                  )}
+                </div>
+                <button
+                  onClick={() => addToCart(item)}
+                  disabled={outOfStock}
+                  className="mt-auto bg-transparent text-white border border-[#333] rounded py-1.5 sm:py-2 px-4 sm:px-6 cursor-pointer text-[11px] sm:text-xs font-bold uppercase transition-colors hover:bg-red hover:border-red disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {outOfStock ? "Out of Stock" : "Add to Cart"}
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

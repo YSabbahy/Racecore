@@ -16,6 +16,7 @@ export function authRoutes(pool, { cookie }) {
     const old = readToken(req);
     const token = randomBytes(32).toString('hex');
     await pool.query('DELETE FROM sessions WHERE token_hash = $1 OR expires_at <= now()', [old ? sha256(old) : '']);
+    await pool.query('DELETE FROM rate_limits WHERE reset_at <= now()').catch(() => {});
     await pool.query('INSERT INTO sessions VALUES ($1, $2, $3)', [sha256(token), userId, new Date(Date.now() + SESSION_MS)]);
     res.cookie('sid', token, { ...cookie, maxAge: SESSION_MS });
   }
@@ -48,6 +49,23 @@ export function authRoutes(pool, { cookie }) {
     await pool.query('UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = $1', [user.id]);
     await startSession(req, res, user.id);
     res.json({ user });
+  });
+
+  router.post('/change-password', requireUser(pool), async (req, res) => {
+    const body = parse(z.strictObject({
+      currentPassword: z.string().min(1).max(128),
+      newPassword: password,
+    }), req.body);
+    const { rows } = await pool.query('SELECT password_hash FROM users WHERE id = $1', [req.user.id]);
+    if (!rows[0] || !(await verifyPassword(body.currentPassword, rows[0].password_hash))) {
+      throw new HttpError(401, 'Current password is incorrect');
+    }
+    await pool.query('UPDATE users SET password_hash = $2, failed_attempts = 0, locked_until = NULL WHERE id = $1',
+      [req.user.id, await hashPassword(body.newPassword)]);
+    // Revoke other active sessions, then issue a fresh one for this device.
+    await pool.query('DELETE FROM sessions WHERE user_id = $1', [req.user.id]);
+    await startSession(req, res, req.user.id);
+    res.json({ ok: true });
   });
 
   router.post('/logout', async (req, res) => {

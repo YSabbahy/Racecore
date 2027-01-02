@@ -37,9 +37,11 @@ export default function Footer() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email"
-            className="bg-panel2 border border-[#333] py-3 px-5 text-white w-full sm:w-[300px] outline-none"
+            aria-label="Email address for newsletter"
+            autoComplete="email"
+            className="bg-panel2 border border-[#333] py-3 px-5 text-white w-full sm:w-[300px] outline-none rounded"
           />
-          <button type="submit" className="bg-red text-white border-none py-3 px-8 font-bold cursor-pointer transition-colors hover:bg-red-dark">
+          <button type="submit" className="bg-red text-white border-none py-3 px-8 font-bold cursor-pointer transition-colors hover:bg-red-dark rounded">
             Subscribe
           </button>
         </form>

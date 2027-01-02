@@ -43,6 +43,12 @@ export default function ProductDetail() {
     .slice(0, 4);
 
   const wishlisted = isWishlisted(product.id);
+  const outOfStock = product.stock === 0;
+  const maxQty = Math.min(20, product.stock ?? 20);
+  const discount =
+    product.oldPrice && product.oldPrice > product.price
+      ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+      : 0;
 
   return (
     <div className="max-w-[1200px] mx-auto px-5 py-10">
@@ -55,13 +61,22 @@ export default function ProductDetail() {
 
       <div className="grid md:grid-cols-2 gap-10">
         <div>
-          <div className="w-full aspect-square bg-[#020202] rounded overflow-hidden border border-line mb-3">
+          <div className="relative w-full aspect-square bg-[#181a1f] rounded-lg overflow-hidden border border-line mb-3">
+            {outOfStock ? (
+              <span className="absolute bottom-3 left-3 z-10 bg-[#1a1a1a]/90 border border-line text-text-muted text-xs font-bold uppercase px-2.5 py-1 rounded">
+                Out of Stock
+              </span>
+            ) : discount > 0 ? (
+              <span className="absolute bottom-3 left-3 z-10 bg-red text-white text-xs font-bold uppercase px-2.5 py-1 rounded">
+                -{discount}%
+              </span>
+            ) : null}
             <img
-              src={product.images[activeImage]}
+              src={product.images[activeImage] ?? product.image}
               alt={product.title}
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
           {product.images.length > 1 && (
@@ -70,11 +85,11 @@ export default function ProductDetail() {
                 <button
                   key={i}
                   onClick={() => setActiveImage(i)}
-                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded overflow-hidden border-2 transition-colors ${
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 bg-[#181a1f] transition-colors ${
                     i === activeImage ? "border-red" : "border-line"
                   }`}
                 >
-                  <img src={img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  <img src={img} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
                 </button>
               ))}
             </div>
@@ -89,41 +104,59 @@ export default function ProductDetail() {
             {product.title}
           </h1>
 
-          <div className="flex items-center gap-1 mb-4">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <i
-                key={i}
-                className={`fas fa-star text-sm ${
-                  i < Math.round(product.rating) ? "text-red" : "text-[#333]"
-                }`}
-              ></i>
-            ))}
-            <span className="text-text-dim text-xs ml-2">({product.rating.toFixed(1)})</span>
-          </div>
+          {product.rating > 0 && (
+            <div className="flex items-center gap-1 mb-4">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <i
+                  key={i}
+                  className={`fas fa-star text-sm ${
+                    i < Math.round(product.rating) ? "text-red" : "text-[#333]"
+                  }`}
+                ></i>
+              ))}
+              <span className="text-text-dim text-xs ml-2">({product.rating.toFixed(1)})</span>
+            </div>
+          )}
 
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex items-center gap-4 mb-4">
             <span className="text-red font-black text-2xl">{formatPrice(product.price)}</span>
-            {product.oldPrice && (
+            {product.oldPrice && product.oldPrice > product.price && (
               <span className="text-text-dim line-through text-lg">
                 {formatPrice(product.oldPrice)}
               </span>
             )}
           </div>
 
+          {typeof product.stock === "number" && (
+            <p className={`text-xs font-bold uppercase tracking-wide mb-5 ${
+              outOfStock ? "text-red" : product.stock <= 5 ? "text-amber-400" : "text-emerald-400"
+            }`}>
+              {outOfStock
+                ? "Out of stock"
+                : product.stock <= 5
+                  ? `Only ${product.stock} left in stock`
+                  : `In stock (${product.stock} available)`}
+            </p>
+          )}
+
           <p className="text-text-muted leading-relaxed mb-8">{product.description}</p>
 
           <div className="flex items-center gap-4 mb-6">
-            <div className="flex items-center border border-line">
+            <div className="flex items-center border border-line rounded">
               <button
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="w-10 h-10 text-white hover:bg-red/20 transition-colors"
+                disabled={outOfStock}
+                aria-label="Decrease quantity"
+                className="w-10 h-10 text-white hover:bg-red/20 transition-colors disabled:opacity-40"
               >
                 −
               </button>
               <span className="w-12 text-center text-white">{qty}</span>
               <button
-                onClick={() => setQty((q) => q + 1)}
-                className="w-10 h-10 text-white hover:bg-red/20 transition-colors"
+                onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
+                disabled={outOfStock || qty >= maxQty}
+                aria-label="Increase quantity"
+                className="w-10 h-10 text-white hover:bg-red/20 transition-colors disabled:opacity-40"
               >
                 +
               </button>
@@ -131,15 +164,16 @@ export default function ProductDetail() {
 
             <button
               onClick={() => addToCart(product, qty)}
-              className="flex-1 py-3 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark transition-colors"
+              disabled={outOfStock}
+              className="flex-1 py-3 px-6 text-sm font-bold text-white uppercase tracking-wide bg-red hover:bg-red-dark rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <i className="fas fa-shopping-cart mr-2"></i> Add to Cart
+              <i className="fas fa-shopping-cart mr-2"></i> {outOfStock ? "Out of Stock" : "Add to Cart"}
             </button>
 
             <button
               onClick={() => toggleWishlist(product)}
               aria-label="Toggle wishlist"
-              className={`w-12 h-12 flex items-center justify-center border transition-colors ${
+              className={`w-12 h-12 flex items-center justify-center border rounded transition-colors ${
                 wishlisted ? "border-red text-red" : "border-line text-text-muted hover:text-red hover:border-red"
               }`}
             >

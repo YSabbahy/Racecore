@@ -7,6 +7,7 @@ interface StoreValue {
   wishlist: number[];
   cartCount: number;
   addToCart: (product: Product, qty?: number) => void;
+  addManyToCart: (products: Product[]) => void;
   removeFromCart: (id: number) => void;
   updateQty: (id: number, qty: number) => void;
   clearCart: () => void;
@@ -45,16 +46,46 @@ function StoreProviderInner({ children }: { children: ReactNode }) {
   // actually change — not on every StoreProvider render.
   const addToCart = useCallback(
     (product: Product, qty = 1) => {
+      if (product.stock === 0) {
+        showToast(`${product.title} is out of stock`);
+        return;
+      }
+      const cap = Math.min(20, product.stock ?? 20);
       setCart((prev) => {
         const existing = prev.find((i) => i.id === product.id);
         if (existing) {
           return prev.map((i) =>
-            i.id === product.id ? { ...i, qty: i.qty + qty } : i
+            i.id === product.id ? { ...i, qty: Math.min(cap, i.qty + qty) } : i
           );
         }
-        return [...prev, { id: product.id, qty }];
+        return [...prev, { id: product.id, qty: Math.min(cap, qty) }];
       });
       showToast(`${product.title} added to cart`);
+    },
+    [showToast]
+  );
+
+  const addManyToCart = useCallback(
+    (productsToAdd: Product[]) => {
+      const available = productsToAdd.filter((p) => p.stock !== 0);
+      if (!available.length) {
+        showToast("All selected items are out of stock");
+        return;
+      }
+      setCart((prev) => {
+        let next = [...prev];
+        for (const product of available) {
+          const cap = Math.min(20, product.stock ?? 20);
+          const idx = next.findIndex((i) => i.id === product.id);
+          if (idx >= 0) {
+            next[idx] = { ...next[idx], qty: Math.min(cap, next[idx].qty + 1) };
+          } else {
+            next.push({ id: product.id, qty: 1 });
+          }
+        }
+        return next;
+      });
+      showToast(`Added ${available.length} items to cart`);
     },
     [showToast]
   );
@@ -66,7 +97,8 @@ function StoreProviderInner({ children }: { children: ReactNode }) {
   const updateQty = useCallback(
     (id: number, qty: number) => {
       if (qty < 1) return removeFromCart(id);
-      setCart((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)));
+      const clamped = Math.min(20, qty);
+      setCart((prev) => prev.map((i) => (i.id === id ? { ...i, qty: clamped } : i)));
     },
     [removeFromCart]
   );
@@ -75,17 +107,19 @@ function StoreProviderInner({ children }: { children: ReactNode }) {
 
   const toggleWishlist = useCallback(
     (product: Product) => {
-      setWishlist((prev) => {
-        const exists = prev.includes(product.id);
-        if (exists) {
-          showToast(`${product.title} removed from wishlist`);
-          return prev.filter((id) => id !== product.id);
-        }
-        showToast(`${product.title} added to wishlist`);
-        return [...prev, product.id];
-      });
+      const exists = wishlist.includes(product.id);
+      setWishlist((prev) =>
+        prev.includes(product.id)
+          ? prev.filter((id) => id !== product.id)
+          : [...prev, product.id]
+      );
+      showToast(
+        exists
+          ? `${product.title} removed from wishlist`
+          : `${product.title} added to wishlist`
+      );
     },
-    [showToast]
+    [wishlist, showToast]
   );
 
   const isWishlisted = useCallback((id: number) => wishlist.includes(id), [wishlist]);
@@ -101,6 +135,7 @@ function StoreProviderInner({ children }: { children: ReactNode }) {
       wishlist,
       cartCount,
       addToCart,
+      addManyToCart,
       removeFromCart,
       updateQty,
       clearCart,
@@ -113,6 +148,7 @@ function StoreProviderInner({ children }: { children: ReactNode }) {
       wishlist,
       cartCount,
       addToCart,
+      addManyToCart,
       removeFromCart,
       updateQty,
       clearCart,

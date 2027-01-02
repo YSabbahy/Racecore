@@ -20,12 +20,10 @@ import img_15 from "../assets/products/15.webp";
 import img_16 from "../assets/products/16.webp";
 import img_17 from "../assets/products/17.webp";
 import img_19 from "../assets/products/19.webp";
-import img_20_2 from "../assets/products/20-2.webp";
 import img_20 from "../assets/products/20.webp";
 import img_suit_4sr_rr_evo_black_main from "../assets/studio/suit-4sr-rr-evo-black-main.webp";
 import img_suit_4sr_rr_evo_black_detail from "../assets/studio/suit-4sr-rr-evo-black-detail.webp";
 import img_suit_professional_racing_main from "../assets/studio/suit-professional-racing-main.webp";
-import img_suit_professional_racing_hover from "../assets/studio/suit-professional-racing-hover.webp";
 import img_boots_alpinestars_supertech_r from "../assets/studio/boots-alpinestars-supertech-r.webp";
 import img_41 from "../assets/products/41.webp";
 import img_42 from "../assets/products/42.webp";
@@ -69,7 +67,7 @@ const gallery: Record<number, string[]> = {
   6: [img_suit_4sr_rr_evo_black_main, img_suit_4sr_rr_evo_black_detail],
   7: [img_7],
   8: [img_8, img_8_2, img_8_3, img_8_4, img_8_5],
-  9: [img_suit_professional_racing_main, img_suit_professional_racing_hover],
+  9: [img_suit_professional_racing_main],
   10: [img_10, img_bag_adventure_gear_main, img_bag_adventure_gear_hover],
   11: [img_boots_alpinestars_supertech_r],
   12: [img_12],
@@ -78,7 +76,7 @@ const gallery: Record<number, string[]> = {
   15: [img_15],
   16: [img_16],
   17: [img_17],
-  19: [img_19, img_20_2],
+  19: [img_19],
   20: [img_20],
 };
 
@@ -91,6 +89,7 @@ const catalog: Omit<Product, "slug" | "image" | "images">[] = [
     category: "gear",
     subcategory: "Helmets",
     rating: 4.8,
+    trackApproved: false,
     description:
       "Adventure-style full-face helmet with a sun peak and wide visor.",
   },
@@ -216,7 +215,7 @@ const catalog: Omit<Product, "slug" | "image" | "images">[] = [
       "Alpinestars riding jacket in black with orange accents.",
   },
   { id: 13, title: "AGV K1 Helmet Black", subcategory: "Helmets", category: "gear", price: 388.99, rating: 4.5, description: "AGV full-face helmet in gloss black." },
-  { id: 14, title: "Bell Modular Helmet", subcategory: "Helmets", category: "gear", price: 298.99, rating: 4.5, description: "Bell modular helmet in grey with a flip-up chin bar." },
+  { id: 14, title: "Bell Modular Helmet", subcategory: "Helmets", category: "gear", price: 298.99, rating: 4.5, trackApproved: false, description: "Bell modular helmet in grey with a flip-up chin bar." },
   { id: 15, title: "Textile Riding Gloves", subcategory: "Gloves", category: "gear", price: 98.99, rating: 4.5, description: "Riding gloves with knuckle protection." },
   { id: 16, title: "Touchscreen Winter Gloves", subcategory: "Gloves", category: "gear", price: 78.99, rating: 4.5, description: "Slim winter gloves for cold-weather riding." },
   { id: 17, title: "Alpinestars Riding Boots", subcategory: "Boots", category: "gear", price: 188.99, rating: 4.5, description: "Alpinestars riding boots in black." },

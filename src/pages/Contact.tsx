@@ -60,12 +60,12 @@ export default function Contact() {
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
           <div>
             <label htmlFor="contact-name" className="block text-text-muted text-xs uppercase mb-2">Name</label>
-            <input id="contact-name" name="name" value={form.name} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            <input id="contact-name" name="name" autoComplete="name" value={form.name} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
             {errors.name && <p className="text-red text-xs mt-1">{errors.name}</p>}
           </div>
           <div>
             <label htmlFor="contact-email" className="block text-text-muted text-xs uppercase mb-2">Email</label>
-            <input id="contact-email" name="email" value={form.email} onChange={handleChange} className="w-full bg-panel border border-line px-4 py-3 text-white outline-none focus:border-red" />
+            <input id="contact-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} className="w-full bg-panel border border-line rounded px-4 py-3 text-white outline-none focus:border-red" />
             {errors.email && <p className="text-red text-xs mt-1">{errors.email}</p>}
           </div>
           <div>
