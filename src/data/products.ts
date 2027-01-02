@@ -9,6 +9,7 @@ import img_8 from "../assets/products/8.webp";
 import img_8_2 from "../assets/products/8-2.webp";
 import img_8_3 from "../assets/products/8-3.webp";
 import img_8_4 from "../assets/products/8-4.webp";
+import img_8_5 from "../assets/products/8-5.webp";
 import img_10 from "../assets/products/10.webp";
 import img_bag_adventure_gear_main from "../assets/studio/bag-adventure-gear-main.webp";
 import img_bag_adventure_gear_hover from "../assets/studio/bag-adventure-gear-hover.webp";
@@ -67,7 +68,7 @@ const gallery: Record<number, string[]> = {
   5: [img_5],
   6: [img_suit_4sr_rr_evo_black_main, img_suit_4sr_rr_evo_black_detail],
   7: [img_7],
-  8: [img_8, img_8_2, img_8_3, img_8_4],
+  8: [img_8, img_8_2, img_8_3, img_8_4, img_8_5],
   9: [img_suit_professional_racing_main, img_suit_professional_racing_hover],
   10: [img_10, img_bag_adventure_gear_main, img_bag_adventure_gear_hover],
   11: [img_boots_alpinestars_supertech_r],

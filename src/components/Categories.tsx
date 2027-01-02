@@ -7,7 +7,7 @@ export default function Categories() {
       {categories.map((cat) => (
         <div
           key={cat.id}
-          className="category-card relative flex-none sm:flex-1 h-[460px] sm:h-[420px] lg:h-[550px] rounded flex items-end p-6 lg:p-10 overflow-hidden border border-line transition-all duration-400 hover:-translate-y-1 hover:border-red"
+          className="category-card relative flex-none sm:flex-1 aspect-[2/3] w-full max-w-[420px] mx-auto sm:max-w-none rounded flex items-end p-6 lg:p-10 overflow-hidden border border-line transition-all duration-400 hover:-translate-y-1 hover:border-red"
         >
           <img
             src={cat.image}
